@@ -63,7 +63,7 @@
                 "vertical_alignment_flex_direction_column": "center",
                 "gap": 32,
                 "width": "custom",
-                "custom_width": 50,
+                "custom_width": 62,
                 "width_mobile": "fill",
                 "custom_width_mobile": 100,
                 "height": "fit",
@@ -104,10 +104,50 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "menu_brand": {
+                  "type": "menu",
+                  "name": "Brand menu",
+                  "settings": {
+                    "menu": "brand",
+                    "heading": "Brand",
+                    "menu_spacing": 12,
+                    "show_as_accordion": false,
+                    "accordion_icon": "caret",
+                    "accordion_dividers": false,
+                    "heading_preset": "h4",
+                    "link_preset": "h5",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "menu_customer_care": {
+                  "type": "menu",
+                  "name": "Customer care menu",
+                  "settings": {
+                    "menu": "customer-care",
+                    "heading": "Customer Care",
+                    "menu_spacing": 12,
+                    "show_as_accordion": false,
+                    "accordion_icon": "caret",
+                    "accordion_dividers": false,
+                    "heading_preset": "h4",
+                    "link_preset": "h5",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
-                "menu_shop"
+                "menu_shop",
+                "menu_brand",
+                "menu_customer_care"
               ]
             },
             "newsletter": {
@@ -123,7 +163,7 @@
                 "vertical_alignment_flex_direction_column": "center",
                 "gap": 12,
                 "width": "custom",
-                "custom_width": 34,
+                "custom_width": 30,
                 "width_mobile": "fill",
                 "custom_width_mobile": 100,
                 "height": "fit",
@@ -150,7 +190,7 @@
                   "type": "text",
                   "name": "Heading",
                   "settings": {
-                    "text": "<h3>Fresh arrivals, softly styled</h3>",
+                    "text": "<h3>Get 10% off your first order</h3>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
@@ -175,7 +215,7 @@
                   "type": "text",
                   "name": "Copy",
                   "settings": {
-                    "text": "<p>Join the list for straw bags, jewelry edits, and simple styling notes.</p>",
+                    "text": "<p>Join the list for new arrivals, giftable edits, and softly styled everyday accessories.</p>",
                     "width": "fit-content",
                     "max_width": "normal",
                     "alignment": "left",
@@ -222,12 +262,26 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "payment_icons": {
+                  "type": "payment-icons",
+                  "name": "Payment icons",
+                  "settings": {
+                    "horizontal_alignment": "flex-start",
+                    "gap": 8,
+                    "padding-block-start": 8,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "heading",
                 "copy",
-                "email_signup"
+                "email_signup",
+                "payment_icons"
               ]
             }
           },

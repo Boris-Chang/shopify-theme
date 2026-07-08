@@ -350,7 +350,7 @@
       },
       "name": "Related products",
       "settings": {
-        "collection": "frontpage",
+        "collection": "all-products",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 4,

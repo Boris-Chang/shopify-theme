@@ -9,14 +9,104 @@
  */
 {
   "sections": {
+    "promo_marquee": {
+      "type": "marquee",
+      "blocks": {
+        "shipping": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Free shipping over $79</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "h6",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "first_order": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Get 10% off your first order</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "h6",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "gifts": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Giftable everyday accessories</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "h6",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "shipping",
+        "first_order",
+        "gifts"
+      ],
+      "name": "Store promises",
+      "settings": {
+        "movement_direction": "normal",
+        "background_color": "{{ settings.color_palette.color2 }}",
+        "padding-block-start": 12,
+        "padding-block-end": 12,
+        "gap_between_elements": 48
+      }
+    },
     "intro": {
-      "type": "section",
+      "type": "hero",
       "blocks": {
         "eyebrow": {
           "type": "text",
           "name": "Eyebrow",
           "settings": {
-            "text": "<p>Curated bags and earrings</p>",
+            "text": "<p>Curated natural textures</p>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -41,7 +131,7 @@
           "type": "text",
           "name": "Heading",
           "settings": {
-            "text": "<h1>Natural textures, polished details</h1>",
+            "text": "<h1>Everyday little joys, softly styled</h1>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
@@ -66,7 +156,7 @@
           "type": "text",
           "name": "Text",
           "settings": {
-            "text": "<p>Shop woven straw bags, lightweight totes, and expressive earrings selected for warm-weather dressing, travel days, and everyday ease.</p>",
+            "text": "<p>Woven bags, natural materials, and expressive accessories selected for travel days, warm-weather dressing, and thoughtful gifting.</p>",
             "width": "100%",
             "max_width": "narrow",
             "alignment": "left",
@@ -91,8 +181,8 @@
           "type": "button",
           "name": "Button",
           "settings": {
-            "label": "Shop now",
-            "link": "shopify://collections/frontpage",
+            "label": "Shop new arrivals",
+            "link": "shopify://collections/new-arrivals",
             "open_in_new_tab": false,
             "style_class": "button",
             "width": "fit-content",
@@ -109,8 +199,13 @@
         "body",
         "button"
       ],
-      "name": "Hero copy",
+      "name": "Hero",
       "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/hero_image.png",
+        "custom_mobile_media": true,
+        "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/dad4e289-8525-4776-81d4-62cd2a42f060.jpg",
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
@@ -118,214 +213,98 @@
         "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "custom",
-        "section_height_custom": 65,
+        "gap": 20,
+        "section_width": "full-width",
+        "section_height": "large",
+        "section_height_custom": 68,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 96,
+        "toggle_overlay": true,
+        "overlay_color": "#00000033",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "blurred_reflection": false,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "category_tiles": {
+      "type": "custom-liquid",
+      "name": "Category entry points",
+      "settings": {
+        "custom_liquid": "<style>.brand-entry{display:grid;gap:28px}.brand-entry__header{display:grid;gap:8px;text-align:center;margin-inline:auto;max-width:720px}.brand-entry__eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:#476255}.brand-entry__title{font-family:var(--font-heading--family);font-size:clamp(2rem,4vw,3.5rem);line-height:1;margin:0}.brand-entry__copy{margin:0;color:color-mix(in srgb,currentColor 72%,transparent)}.brand-entry__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.brand-entry__item{display:grid;gap:12px;min-height:190px;padding:24px;border:1px solid #eadfd1;background:#fffaf4;text-decoration:none;color:inherit}.brand-entry__item:hover{border-color:#476255}.brand-entry__icon{font-size:.78rem;line-height:1;text-transform:uppercase;letter-spacing:.08em;color:#476255}.brand-entry__item h3{margin:0;font-size:1.1rem}.brand-entry__item p{margin:0;color:color-mix(in srgb,currentColor 70%,transparent)}.brand-entry__link{margin-top:auto;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em}@media(max-width:749px){.brand-entry__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.brand-entry__item{min-height:160px;padding:18px}}</style><div class=\"brand-entry\"><div class=\"brand-entry__header\"><div class=\"brand-entry__eyebrow\">Start here</div><h2 class=\"brand-entry__title\">Shop by mood and use</h2><p class=\"brand-entry__copy\">Clear category doors first, then focused product discovery.</p></div><div class=\"brand-entry__grid\"><a class=\"brand-entry__item\" href=\"/collections/all-products\"><span class=\"brand-entry__icon\">Shop all</span><h3>All accessories</h3><p>Browse the current edit of bags and natural accessories.</p><span class=\"brand-entry__link\">View edit</span></a><a class=\"brand-entry__item\" href=\"/collections/bags\"><span class=\"brand-entry__icon\">Bags</span><h3>Woven bags</h3><p>Textural carry pieces for travel, markets, and warm daily outfits.</p><span class=\"brand-entry__link\">Find bags</span></a><a class=\"brand-entry__item\" href=\"/collections/earrings\"><span class=\"brand-entry__icon\">Earrings</span><h3>Statement earrings</h3><p>Pearl, raffia, shell, and stone details for polished accents.</p><span class=\"brand-entry__link\">Find earrings</span></a><a class=\"brand-entry__item\" href=\"/collections/gift-ideas\"><span class=\"brand-entry__icon\">Gifts</span><h3>Giftable edits</h3><p>Small pieces with useful details and a soft, thoughtful point of view.</p><span class=\"brand-entry__link\">Shop gifts</span></a></div></div>",
+        "background_color": "{{ settings.color_palette.background }}",
+        "section_width": "page-width",
+        "padding-block-start": 64,
+        "padding-block-end": 40
+      }
+    },
+    "new_arrivals": {
+      "type": "custom-liquid",
+      "name": "New arrivals",
+      "settings": {
+        "custom_liquid": "<style>.home-product-grid{display:grid;gap:28px}.home-product-grid__header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.home-product-grid__header h2{margin:0;font-family:var(--font-heading--family);font-size:clamp(1.8rem,3vw,3rem);line-height:1}.home-product-grid__header a{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:inherit;text-decoration:none}.home-product-grid__items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.home-product-card{display:grid;gap:8px;color:inherit;text-decoration:none}.home-product-card__media{position:relative;overflow:hidden;background:#f4eee6;aspect-ratio:1}.home-product-card__media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}.home-product-card:hover .home-product-card__media img{transform:scale(1.03)}.home-product-card__title{margin:0;padding-top:4px;font-size:1rem;line-height:1.35}.home-product-card__price{font-size:.9rem;color:color-mix(in srgb,currentColor 72%,transparent)}@media(max-width:749px){.home-product-grid__header{align-items:flex-start}.home-product-grid__items{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}}</style>{% assign product_handles = 'baroque-pearl-fan-earrings,monies-wooden-coconut-shell-raffia-earrings,vintage-lapis-lazuli-pearl-earrings,woven-straw-crossbody-bag-with-drawstring-closure,retro-straw-crossbody-bag-for-women,woven-cut-out-tote-bag,handmade-straw-crossbody-bag' | split: ',' %}<div class=\"home-product-grid\"><div class=\"home-product-grid__header\"><h2>New arrivals</h2><a href=\"/collections/new-arrivals\">View all</a></div><div class=\"home-product-grid__items\">{% for product_handle in product_handles %}{% assign product = all_products[product_handle] %}{% if product != blank %}<a class=\"home-product-card\" href=\"{{ product.url }}\"><div class=\"home-product-card__media\">{% if product.featured_media.preview_image %}{{ product.featured_media.preview_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '320, 480, 640, 800', sizes: '(min-width: 990px) 25vw, 50vw' }}{% elsif product.featured_image %}{{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '320, 480, 640, 800', sizes: '(min-width: 990px) 25vw, 50vw' }}{% endif %}</div><p class=\"home-product-card__title\">{{ product.title }}</p><div class=\"home-product-card__price\">{{ product.price | money }}</div></a>{% endif %}{% endfor %}</div></div>",
+        "background_color": "{{ settings.color_palette.background }}",
+        "section_width": "page-width",
+        "padding-block-start": 40,
+        "padding-block-end": 56
+      }
+    },
+    "best_sellers": {
+      "type": "custom-liquid",
+      "name": "Best sellers",
+      "settings": {
+        "custom_liquid": "<style>.home-product-grid{display:grid;gap:28px}.home-product-grid__header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.home-product-grid__header h2{margin:0;font-family:var(--font-heading--family);font-size:clamp(1.8rem,3vw,3rem);line-height:1}.home-product-grid__header a{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:inherit;text-decoration:none}.home-product-grid__items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.home-product-card{display:grid;gap:8px;color:inherit;text-decoration:none}.home-product-card__media{position:relative;overflow:hidden;background:#f4eee6;aspect-ratio:1}.home-product-card__media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}.home-product-card:hover .home-product-card__media img{transform:scale(1.03)}.home-product-card__title{margin:0;padding-top:4px;font-size:1rem;line-height:1.35}.home-product-card__price{font-size:.9rem;color:color-mix(in srgb,currentColor 72%,transparent)}@media(max-width:749px){.home-product-grid__header{align-items:flex-start}.home-product-grid__items{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}}</style>{% assign product_handles = 'retro-straw-crossbody-bag-for-women,handmade-straw-crossbody-bag,baroque-pearl-fan-earrings,vintage-lapis-lazuli-pearl-earrings' | split: ',' %}<div class=\"home-product-grid\"><div class=\"home-product-grid__header\"><h2>Best sellers</h2><a href=\"/collections/best-sellers\">View all</a></div><div class=\"home-product-grid__items\">{% for product_handle in product_handles %}{% assign product = all_products[product_handle] %}{% if product != blank %}<a class=\"home-product-card\" href=\"{{ product.url }}\"><div class=\"home-product-card__media\">{% if product.featured_media.preview_image %}{{ product.featured_media.preview_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '320, 480, 640, 800', sizes: '(min-width: 990px) 25vw, 50vw' }}{% elsif product.featured_image %}{{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '320, 480, 640, 800', sizes: '(min-width: 990px) 25vw, 50vw' }}{% endif %}</div><p class=\"home-product-card__title\">{{ product.title }}</p><div class=\"home-product-card__price\">{{ product.price | money }}</div></a>{% endif %}{% endfor %}</div></div>",
+        "background_color": "{{ settings.color_palette.background }}",
+        "section_width": "page-width",
+        "padding-block-start": 24,
+        "padding-block-end": 64
+      }
+    },
+    "scene_collection": {
+      "type": "custom-liquid",
+      "name": "Scene collection",
+      "settings": {
+        "custom_liquid": "<style>.scene-edit{display:grid;grid-template-columns:.82fr 1.18fr;gap:40px;align-items:start}.scene-edit__intro{display:grid;gap:16px;position:sticky;top:96px}.scene-edit__eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:#476255}.scene-edit h2{font-family:var(--font-heading--family);font-size:clamp(2.4rem,5vw,4.75rem);line-height:.98;margin:0}.scene-edit p{margin:0;color:color-mix(in srgb,currentColor 74%,transparent)}.scene-edit__cards{display:grid;gap:14px}.scene-edit__card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;padding:28px;border-top:1px solid #476255;text-decoration:none;color:inherit}.scene-edit__card h3{margin:0 0 8px;font-size:1.25rem}.scene-edit__arrow{font-size:1.5rem}@media(max-width:749px){.scene-edit{grid-template-columns:1fr;gap:24px}.scene-edit__intro{position:static}.scene-edit__card{padding:20px 0}}</style><div class=\"scene-edit\"><div class=\"scene-edit__intro\"><div class=\"scene-edit__eyebrow\">Scene-based shopping</div><h2>Build a look around the little details</h2><p>After the first category choice, shoppers can keep moving by use case: carry, dress up, or gift.</p></div><div class=\"scene-edit__cards\"><a class=\"scene-edit__card\" href=\"/collections/bags\"><span><h3>For the weekend bag</h3><p>Easy woven shapes for beach days, errands, and travel outfits.</p></span><span class=\"scene-edit__arrow\">-&gt;</span></a><a class=\"scene-edit__card\" href=\"/collections/earrings\"><span><h3>For dressed-up details</h3><p>Natural materials and sculptural finishes that lift a simple look.</p></span><span class=\"scene-edit__arrow\">-&gt;</span></a><a class=\"scene-edit__card\" href=\"/collections/gift-ideas\"><span><h3>For thoughtful gifting</h3><p>Small, useful pieces that feel personal without needing a long explanation.</p></span><span class=\"scene-edit__arrow\">-&gt;</span></a></div></div>",
+        "background_color": "{{ settings.color_palette.color2 }}",
+        "section_width": "page-width",
+        "padding-block-start": 72,
         "padding-block-end": 72
       }
     },
-    "featured_collection": {
-      "type": "product-list",
-      "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "Header",
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 20,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "title": {
-              "type": "_product-list-text",
-              "name": "Collection title",
-              "settings": {
-                "text": "<h2>Featured pieces</h2>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h3",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "view_all": {
-              "type": "_product-list-button",
-              "name": "View all",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "link",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "title",
-            "view_all"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "Product card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 8,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "gallery": {
-              "type": "_product-card-gallery",
-              "name": "Product media",
-              "settings": {
-                "image_ratio": "square",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title": {
-              "type": "product-title",
-              "name": "Product title",
-              "settings": {
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 8,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price": {
-              "type": "price",
-              "name": "Product price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "gallery",
-            "product_title",
-            "price"
-          ]
-        }
-      },
-      "name": "Featured collection",
+    "brand_story": {
+      "type": "custom-liquid",
+      "name": "Brand story",
       "settings": {
-        "collection": "frontpage",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 6,
-        "columns": 3,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 16,
-        "rows_gap": 32,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
+        "custom_liquid": "<style>.brand-story{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}.brand-story__media{position:relative;overflow:hidden;background:#f4eee6}.brand-story__media img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.brand-story__content{display:grid;gap:18px}.brand-story__eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:#476255}.brand-story__content h2{font-family:var(--font-heading--family);font-size:clamp(2.3rem,4vw,4rem);line-height:1;margin:0}.brand-story__content p{margin:0;max-width:680px;color:color-mix(in srgb,currentColor 76%,transparent)}.brand-story__points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.brand-story__point{padding:16px;border:1px solid #eadfd1;background:#fffaf4}.brand-story__point strong{display:block;margin-bottom:4px}@media(max-width:749px){.brand-story{grid-template-columns:1fr;gap:24px}.brand-story__media img{aspect-ratio:1/1}.brand-story__points{grid-template-columns:1fr}}</style><div class=\"brand-story\"><div class=\"brand-story__media\"><img src=\"https://cdn.shopify.com/s/files/1/0709/3528/1834/files/dad4e289-8525-4776-81d4-62cd2a42f060.jpg?v=1780890608\" alt=\"Natural accessories styled for everyday use\" loading=\"lazy\"></div><div class=\"brand-story__content\"><div class=\"brand-story__eyebrow\">Brand story</div><h2>Natural textures for everyday little joys</h2><p>The store now has a clearer brand frame: a quick first impression, category entry points, product proof, scene-based shopping, and a short value story before social proof and signup.</p><p>The tone stays warm and practical so the site can support a small catalog today, then expand into richer collections as inventory grows.</p><div class=\"brand-story__points\"><div class=\"brand-story__point\"><strong>Softly styled</strong><span>Warm materials, relaxed shapes, and easy outfit details.</span></div><div class=\"brand-story__point\"><strong>Gift ready</strong><span>Small accessories that feel personal and useful.</span></div></div></div></div>",
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 88
+        "section_width": "page-width",
+        "padding-block-start": 72,
+        "padding-block-end": 72
       }
     },
-    "category_story": {
+    "reviews_ugc": {
+      "type": "custom-liquid",
+      "name": "Reviews and UGC",
+      "settings": {
+        "custom_liquid": "<style>.social-proof{display:grid;gap:28px}.social-proof__header{display:grid;gap:8px;max-width:740px}.social-proof__eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:#476255}.social-proof h2{font-family:var(--font-heading--family);font-size:clamp(2rem,4vw,3.4rem);line-height:1;margin:0}.social-proof p{margin:0;color:color-mix(in srgb,currentColor 74%,transparent)}.social-proof__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.social-proof__card{display:grid;align-content:start;gap:12px;min-height:180px;padding:22px;border:1px solid #eadfd1;background:#fffaf4}.social-proof__card span{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#476255}.social-proof__card strong{font-size:1.08rem}.social-proof__strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.social-proof__image{position:relative;min-height:210px;overflow:hidden;background:#f4eee6}.social-proof__image img{display:block;width:100%;height:100%;object-fit:cover}.social-proof__image b{position:absolute;left:16px;bottom:16px;color:#fff;background:#171412cc;padding:8px 10px;font-size:.82rem;font-weight:400}@media(max-width:749px){.social-proof__grid,.social-proof__strip{grid-template-columns:1fr}.social-proof__card{min-height:140px}}</style><div class=\"social-proof\"><div class=\"social-proof__header\"><div class=\"social-proof__eyebrow\">Reviews / UGC ready</div><h2>Reasons shoppers can understand quickly</h2><p>This section is prepared for real reviews and social images. Until real customer content is collected, it presents non-fabricated product value points instead of fake testimonials.</p></div><div class=\"social-proof__grid\"><div class=\"social-proof__card\"><span>01</span><strong>Cute design</strong><p>Expressive details that make simple outfits feel more styled.</p></div><div class=\"social-proof__card\"><span>02</span><strong>Daily-use function</strong><p>Light pieces that fit errands, travel days, and warm-weather dressing.</p></div><div class=\"social-proof__card\"><span>03</span><strong>Giftable edit</strong><p>Small accessories that are easy to choose and easy to love.</p></div><div class=\"social-proof__card\"><span>04</span><strong>Natural texture</strong><p>Woven, pearl, shell, wood, and stone details create a softer look.</p></div></div><div class=\"social-proof__strip\"><div class=\"social-proof__image\"><img src=\"https://cdn.shopify.com/s/files/1/0709/3528/1834/files/hero_image.png?v=1783072929\" alt=\"Lifestyle accessory styling\" loading=\"lazy\"><b>Market walks</b></div><div class=\"social-proof__image\"><img src=\"https://cdn.shopify.com/s/files/1/0709/3528/1834/files/dad4e289-8525-4776-81d4-62cd2a42f060.jpg?v=1780890608\" alt=\"Warm weather accessories\" loading=\"lazy\"><b>Warm-weather travel</b></div><div class=\"social-proof__image\"><img src=\"https://cdn.shopify.com/s/files/1/0709/3528/1834/files/hero_image.png?v=1783072929\" alt=\"Natural material details\" loading=\"lazy\"><b>Natural details</b></div></div></div>",
+        "background_color": "{{ settings.color_palette.color2 }}",
+        "section_width": "page-width",
+        "padding-block-start": 72,
+        "padding-block-end": 72
+      }
+    },
+    "newsletter_signup": {
       "type": "section",
       "blocks": {
-        "bags": {
+        "heading": {
           "type": "text",
-          "name": "Bags",
+          "name": "Heading",
           "settings": {
-            "text": "<h3>Woven bags</h3><p>Textural straw and cotton bags bring shape, breathability, and a relaxed finish to daily outfits and travel looks.</p>",
-            "width": "100%",
+            "text": "<h2>Get 10% off your first order</h2>",
+            "width": "fit-content",
             "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "rte",
+            "alignment": "center",
+            "type_preset": "h2",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
             "line_height": "normal",
@@ -342,15 +321,15 @@
           },
           "blocks": {}
         },
-        "earrings": {
+        "copy": {
           "type": "text",
-          "name": "Earrings",
+          "name": "Copy",
           "settings": {
-            "text": "<h3>Artisan earrings</h3><p>Pearl, raffia, shell, and stone details create sculptural accents that feel polished without feeling precious.</p>",
+            "text": "<p>Join the list for new arrivals, giftable edits, and softly styled everyday accessories.</p>",
             "width": "100%",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "rte",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "paragraph",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
             "line_height": "normal",
@@ -361,6 +340,35 @@
             "background_color": "#00000026",
             "corner_radius": 0,
             "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "email_signup": {
+          "type": "email-signup",
+          "name": "Email signup",
+          "settings": {
+            "width": "custom",
+            "custom_width": 56,
+            "heading": "",
+            "heading_text_color": "",
+            "heading_preset": "h3",
+            "border_style": "all",
+            "input_style": "custom",
+            "border_width": 1,
+            "border_radius": 100,
+            "input_background_color": "{{ settings.color_palette.background }}",
+            "input_text_color": "{{ settings.color_palette.foreground }}",
+            "input_border_color": "{{ settings.color_palette.foreground }}",
+            "input_type_preset": "paragraph",
+            "style_class": "button",
+            "display_type": "text",
+            "label": "Sign up",
+            "integrated_button": false,
+            "button_type_preset": "paragraph",
+            "padding-block-start": 8,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
@@ -369,31 +377,45 @@
         }
       },
       "block_order": [
-        "bags",
-        "earrings"
+        "heading",
+        "copy",
+        "email_signup"
       ],
-      "name": "Category story",
+      "name": "Newsletter",
       "settings": {
-        "content_direction": "row",
+        "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
+        "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 48,
+        "gap": 14,
         "section_width": "page-width",
         "section_height": "",
         "section_height_custom": 50,
-        "background_color": "{{ settings.color_palette.color2 }}",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 72,
         "padding-block-end": 72
       }
     }
   },
   "order": [
+    "promo_marquee",
     "intro",
-    "featured_collection",
-    "category_story"
+    "category_tiles",
+    "new_arrivals",
+    "best_sellers",
+    "scene_collection",
+    "reviews_ugc",
+    "brand_story",
+    "newsletter_signup"
   ]
 }
