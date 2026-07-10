@@ -228,15 +228,309 @@
       }
     },
     "category_tiles": {
-      "type": "custom-liquid",
-      "name": "Category entry points",
+      "type": "section",
       "settings": {
-        "custom_liquid": "<style>.brand-entry{display:grid;gap:28px}.brand-entry__header{display:grid;gap:8px;text-align:center;margin-inline:auto;max-width:720px}.brand-entry__eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:#476255}.brand-entry__title{font-family:var(--font-heading--family);font-size:clamp(2rem,4vw,3.5rem);line-height:1;margin:0}.brand-entry__copy{margin:0;color:color-mix(in srgb,currentColor 72%,transparent)}.brand-entry__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.brand-entry__item{display:grid;gap:12px;min-height:190px;padding:24px;border:1px solid #eadfd1;background:#fffaf4;text-decoration:none;color:inherit}.brand-entry__item:hover{border-color:#476255}.brand-entry__icon{font-size:.78rem;line-height:1;text-transform:uppercase;letter-spacing:.08em;color:#476255}.brand-entry__item h3{margin:0;font-size:1.1rem}.brand-entry__item p{margin:0;color:color-mix(in srgb,currentColor 70%,transparent)}.brand-entry__link{margin-top:auto;text-transform:uppercase;font-size:.78rem;letter-spacing:.08em}@media(max-width:749px){.brand-entry__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.brand-entry__item{min-height:160px;padding:18px}}</style><div class=\"brand-entry\"><div class=\"brand-entry__header\"><div class=\"brand-entry__eyebrow\">Start here</div><h2 class=\"brand-entry__title\">Shop by mood and use</h2><p class=\"brand-entry__copy\">Clear category doors first, then focused product discovery.</p></div><div class=\"brand-entry__grid\"><a class=\"brand-entry__item\" href=\"/collections/all-products\"><span class=\"brand-entry__icon\">Shop all</span><h3>All accessories</h3><p>Browse the current edit of bags and natural accessories.</p><span class=\"brand-entry__link\">View edit</span></a><a class=\"brand-entry__item\" href=\"/collections/bags\"><span class=\"brand-entry__icon\">Bags</span><h3>Woven bags</h3><p>Textural carry pieces for travel, markets, and warm daily outfits.</p><span class=\"brand-entry__link\">Find bags</span></a><a class=\"brand-entry__item\" href=\"/collections/earrings\"><span class=\"brand-entry__icon\">Earrings</span><h3>Statement earrings</h3><p>Pearl, raffia, shell, and stone details for polished accents.</p><span class=\"brand-entry__link\">Find earrings</span></a><a class=\"brand-entry__item\" href=\"/collections/gift-ideas\"><span class=\"brand-entry__icon\">Gifts</span><h3>Giftable edits</h3><p>Small pieces with useful details and a soft, thoughtful point of view.</p><span class=\"brand-entry__link\">Shop gifts</span></a></div></div>",
-        "background_color": "{{ settings.color_palette.background }}",
+        "content_direction": "column",
+        "gap": 32,
         "section_width": "page-width",
-        "padding-block-start": 64,
-        "padding-block-end": 40
-      }
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "header": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 8,
+            "horizontal_alignment_flex_direction_column": "center"
+          },
+          "blocks": {
+            "eyebrow": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Start here</p>",
+                "type_preset": "h6"
+              },
+              "blocks": {}
+            },
+            "title": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Shop by mood and use</h2>",
+                "type_preset": "h2"
+              },
+              "blocks": {}
+            },
+            "copy": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Clear category doors first, then focused product discovery.</p>",
+                "type_preset": "paragraph"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "eyebrow",
+            "title",
+            "copy"
+          ]
+        },
+        "grid": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "gap": 16,
+            "width": "fill"
+          },
+          "blocks": {
+            "cat_all": {
+              "type": "group",
+              "settings": {
+                "link": "shopify://collections/all-products",
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "background_color": "#fffaf4"
+              },
+              "blocks": {
+                "cat_all_kicker": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Shop all</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                },
+                "cat_all_title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>All accessories</h3>",
+                    "type_preset": "h4"
+                  },
+                  "blocks": {}
+                },
+                "cat_all_copy": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Browse the current edit of bags and natural accessories.</p>",
+                    "type_preset": "paragraph"
+                  },
+                  "blocks": {}
+                },
+                "cat_all_cta": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>View edit →</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "cat_all_kicker",
+                "cat_all_title",
+                "cat_all_copy",
+                "cat_all_cta"
+              ]
+            },
+            "cat_bags": {
+              "type": "group",
+              "settings": {
+                "link": "shopify://collections/bags",
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "background_color": "#fffaf4"
+              },
+              "blocks": {
+                "cat_bags_kicker": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Bags</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                },
+                "cat_bags_title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Woven bags</h3>",
+                    "type_preset": "h4"
+                  },
+                  "blocks": {}
+                },
+                "cat_bags_copy": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Textural carry pieces for travel, markets, and warm daily outfits.</p>",
+                    "type_preset": "paragraph"
+                  },
+                  "blocks": {}
+                },
+                "cat_bags_cta": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Find bags →</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "cat_bags_kicker",
+                "cat_bags_title",
+                "cat_bags_copy",
+                "cat_bags_cta"
+              ]
+            },
+            "cat_earrings": {
+              "type": "group",
+              "settings": {
+                "link": "shopify://collections/earrings",
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "background_color": "#fffaf4"
+              },
+              "blocks": {
+                "cat_earrings_kicker": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Earrings</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                },
+                "cat_earrings_title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Statement earrings</h3>",
+                    "type_preset": "h4"
+                  },
+                  "blocks": {}
+                },
+                "cat_earrings_copy": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Pearl, raffia, shell, and stone details for polished accents.</p>",
+                    "type_preset": "paragraph"
+                  },
+                  "blocks": {}
+                },
+                "cat_earrings_cta": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Find earrings →</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "cat_earrings_kicker",
+                "cat_earrings_title",
+                "cat_earrings_copy",
+                "cat_earrings_cta"
+              ]
+            },
+            "cat_gifts": {
+              "type": "group",
+              "settings": {
+                "link": "shopify://collections/gift-ideas",
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "background_color": "#fffaf4"
+              },
+              "blocks": {
+                "cat_gifts_kicker": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Gifts</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                },
+                "cat_gifts_title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Giftable edits</h3>",
+                    "type_preset": "h4"
+                  },
+                  "blocks": {}
+                },
+                "cat_gifts_copy": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Small pieces with useful details and a soft, thoughtful point of view.</p>",
+                    "type_preset": "paragraph"
+                  },
+                  "blocks": {}
+                },
+                "cat_gifts_cta": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Shop gifts →</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "cat_gifts_kicker",
+                "cat_gifts_title",
+                "cat_gifts_copy",
+                "cat_gifts_cta"
+              ]
+            }
+          },
+          "block_order": [
+            "cat_all",
+            "cat_bags",
+            "cat_earrings",
+            "cat_gifts"
+          ]
+        }
+      },
+      "block_order": [
+        "header",
+        "grid"
+      ]
     },
     "new_arrivals": {
       "type": "product-list",
@@ -335,7 +629,7 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -516,7 +810,7 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -601,37 +895,800 @@
       }
     },
     "scene_collection": {
-      "type": "custom-liquid",
-      "name": "Scene collection",
+      "type": "section",
       "settings": {
-        "custom_liquid": "<style>.scene-edit{display:grid;grid-template-columns:.82fr 1.18fr;gap:40px;align-items:start}.scene-edit__intro{display:grid;gap:16px;position:sticky;top:96px}.scene-edit__eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:#476255}.scene-edit h2{font-family:var(--font-heading--family);font-size:clamp(2.4rem,5vw,4.75rem);line-height:.98;margin:0}.scene-edit p{margin:0;color:color-mix(in srgb,currentColor 74%,transparent)}.scene-edit__cards{display:grid;gap:14px}.scene-edit__card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;padding:28px;border-top:1px solid #476255;text-decoration:none;color:inherit}.scene-edit__card h3{margin:0 0 8px;font-size:1.25rem}.scene-edit__arrow{font-size:1.5rem}@media(max-width:749px){.scene-edit{grid-template-columns:1fr;gap:24px}.scene-edit__intro{position:static}.scene-edit__card{padding:20px 0}}</style><div class=\"scene-edit\"><div class=\"scene-edit__intro\"><div class=\"scene-edit__eyebrow\">Scene-based shopping</div><h2>Build a look around the little details</h2><p>After the first category choice, shoppers can keep moving by use case: carry, dress up, or gift.</p></div><div class=\"scene-edit__cards\"><a class=\"scene-edit__card\" href=\"/collections/bags\"><span><h3>For the weekend bag</h3><p>Easy woven shapes for beach days, errands, and travel outfits.</p></span><span class=\"scene-edit__arrow\">-&gt;</span></a><a class=\"scene-edit__card\" href=\"/collections/earrings\"><span><h3>For dressed-up details</h3><p>Natural materials and sculptural finishes that lift a simple look.</p></span><span class=\"scene-edit__arrow\">-&gt;</span></a><a class=\"scene-edit__card\" href=\"/collections/gift-ideas\"><span><h3>For thoughtful gifting</h3><p>Small, useful pieces that feel personal without needing a long explanation.</p></span><span class=\"scene-edit__arrow\">-&gt;</span></a></div></div>",
-        "background_color": "{{ settings.color_palette.color2 }}",
+        "content_direction": "column",
+        "gap": 32,
         "section_width": "page-width",
-        "padding-block-start": 72,
-        "padding-block-end": 72
-      }
+        "background_color": "{{ settings.color_palette.color2 }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "intro": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 8
+          },
+          "blocks": {
+            "eyebrow": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Scene-based shopping</p>",
+                "type_preset": "h6"
+              },
+              "blocks": {}
+            },
+            "title": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Build a look around the little details</h2>",
+                "type_preset": "h2"
+              },
+              "blocks": {}
+            },
+            "copy": {
+              "type": "text",
+              "settings": {
+                "text": "<p>After the first category choice, shoppers can keep moving by use case: carry, dress up, or gift.</p>",
+                "type_preset": "paragraph"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "eyebrow",
+            "title",
+            "copy"
+          ]
+        },
+        "cards": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 12,
+            "width": "fill"
+          },
+          "blocks": {
+            "scene_bag": {
+              "type": "group",
+              "settings": {
+                "link": "shopify://collections/bags",
+                "content_direction": "row",
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "gap": 16,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 20,
+                "padding-block-end": 20,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
+              },
+              "blocks": {
+                "scene_bag_body": {
+                  "type": "group",
+                  "settings": {
+                    "content_direction": "column",
+                    "gap": 8,
+                    "width": "fill"
+                  },
+                  "blocks": {
+                    "scene_bag_title": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<h3>For the weekend bag</h3>",
+                        "type_preset": "h4"
+                      },
+                      "blocks": {}
+                    },
+                    "scene_bag_copy": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Easy woven shapes for beach days, errands, and travel outfits.</p>",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "scene_bag_title",
+                    "scene_bag_copy"
+                  ]
+                },
+                "scene_bag_arrow": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>→</p>",
+                    "type_preset": "h5",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "scene_bag_body",
+                "scene_bag_arrow"
+              ]
+            },
+            "scene_dress": {
+              "type": "group",
+              "settings": {
+                "link": "shopify://collections/earrings",
+                "content_direction": "row",
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "gap": 16,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 20,
+                "padding-block-end": 20,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
+              },
+              "blocks": {
+                "scene_dress_body": {
+                  "type": "group",
+                  "settings": {
+                    "content_direction": "column",
+                    "gap": 8,
+                    "width": "fill"
+                  },
+                  "blocks": {
+                    "scene_dress_title": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<h3>For dressed-up details</h3>",
+                        "type_preset": "h4"
+                      },
+                      "blocks": {}
+                    },
+                    "scene_dress_copy": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Natural materials and sculptural finishes that lift a simple look.</p>",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "scene_dress_title",
+                    "scene_dress_copy"
+                  ]
+                },
+                "scene_dress_arrow": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>→</p>",
+                    "type_preset": "h5",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "scene_dress_body",
+                "scene_dress_arrow"
+              ]
+            },
+            "scene_gift": {
+              "type": "group",
+              "settings": {
+                "link": "shopify://collections/gift-ideas",
+                "content_direction": "row",
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "gap": 16,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 20,
+                "padding-block-end": 20,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24
+              },
+              "blocks": {
+                "scene_gift_body": {
+                  "type": "group",
+                  "settings": {
+                    "content_direction": "column",
+                    "gap": 8,
+                    "width": "fill"
+                  },
+                  "blocks": {
+                    "scene_gift_title": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<h3>For thoughtful gifting</h3>",
+                        "type_preset": "h4"
+                      },
+                      "blocks": {}
+                    },
+                    "scene_gift_copy": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Small, useful pieces that feel personal without needing a long explanation.</p>",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "scene_gift_title",
+                    "scene_gift_copy"
+                  ]
+                },
+                "scene_gift_arrow": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>→</p>",
+                    "type_preset": "h5",
+                    "width": "fit-content"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "scene_gift_body",
+                "scene_gift_arrow"
+              ]
+            }
+          },
+          "block_order": [
+            "scene_bag",
+            "scene_dress",
+            "scene_gift"
+          ]
+        }
+      },
+      "block_order": [
+        "intro",
+        "cards"
+      ]
     },
     "brand_story": {
-      "type": "custom-liquid",
-      "name": "Brand story",
+      "type": "media-with-content",
       "settings": {
-        "custom_liquid": "<style>.brand-story{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}.brand-story__media{position:relative;overflow:hidden;background:#f4eee6}.brand-story__media img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.brand-story__content{display:grid;gap:18px}.brand-story__eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:#476255}.brand-story__content h2{font-family:var(--font-heading--family);font-size:clamp(2.3rem,4vw,4rem);line-height:1;margin:0}.brand-story__content p{margin:0;max-width:680px;color:color-mix(in srgb,currentColor 76%,transparent)}.brand-story__points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.brand-story__point{padding:16px;border:1px solid #eadfd1;background:#fffaf4}.brand-story__point strong{display:block;margin-bottom:4px}@media(max-width:749px){.brand-story{grid-template-columns:1fr;gap:24px}.brand-story__media img{aspect-ratio:1/1}.brand-story__points{grid-template-columns:1fr}}</style><div class=\"brand-story\"><div class=\"brand-story__media\"><img src=\"https://cdn.shopify.com/s/files/1/0709/3528/1834/files/dad4e289-8525-4776-81d4-62cd2a42f060.jpg?v=1780890608\" alt=\"Natural accessories styled for everyday use\" loading=\"lazy\"></div><div class=\"brand-story__content\"><div class=\"brand-story__eyebrow\">Brand story</div><h2>Natural textures for everyday little joys</h2><p>The store now has a clearer brand frame: a quick first impression, category entry points, product proof, scene-based shopping, and a short value story before social proof and signup.</p><p>The tone stays warm and practical so the site can support a small catalog today, then expand into richer collections as inventory grows.</p><div class=\"brand-story__points\"><div class=\"brand-story__point\"><strong>Softly styled</strong><span>Warm materials, relaxed shapes, and easy outfit details.</span></div><div class=\"brand-story__point\"><strong>Gift ready</strong><span>Small accessories that feel personal and useful.</span></div></div></div></div>",
-        "background_color": "{{ settings.color_palette.background }}",
+        "media_position": "left",
+        "media_width": "medium",
         "section_width": "page-width",
-        "padding-block-start": 72,
-        "padding-block-end": 72
-      }
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48,
+        "media_height": "60svh"
+      },
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/dad4e289-8525-4776-81d4-62cd2a42f060.jpg"
+          },
+          "blocks": {}
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "gap": 16,
+            "horizontal_alignment_flex_direction_column": "flex-start"
+          },
+          "blocks": {
+            "eyebrow": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Brand story</p>",
+                "type_preset": "h6"
+              },
+              "blocks": {}
+            },
+            "title": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Natural textures for everyday little joys</h2>",
+                "type_preset": "h2"
+              },
+              "blocks": {}
+            },
+            "p1": {
+              "type": "text",
+              "settings": {
+                "text": "<p>The store now has a clearer brand frame: a quick first impression, category entry points, product proof, scene-based shopping, and a short value story before social proof and signup.</p>",
+                "type_preset": "paragraph"
+              },
+              "blocks": {}
+            },
+            "p2": {
+              "type": "text",
+              "settings": {
+                "text": "<p>The tone stays warm and practical so the site can support a small catalog today, then expand into richer collections as inventory grows.</p>",
+                "type_preset": "paragraph"
+              },
+              "blocks": {}
+            },
+            "points": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "vertical_on_mobile": true,
+                "gap": 16,
+                "width": "fill"
+              },
+              "blocks": {
+                "pt1": {
+                  "type": "group",
+                  "settings": {
+                    "content_direction": "column",
+                    "gap": 4,
+                    "width": "fill",
+                    "background_color": "#fffaf4",
+                    "padding-block-start": 16,
+                    "padding-block-end": 16,
+                    "padding-inline-start": 16,
+                    "padding-inline-end": 16,
+                    "border_radius": 8
+                  },
+                  "blocks": {
+                    "pt1_t": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p><strong>Softly styled</strong></p>",
+                        "type_preset": "h5"
+                      },
+                      "blocks": {}
+                    },
+                    "pt1_c": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Warm materials, relaxed shapes, and easy outfit details.</p>",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "pt1_t",
+                    "pt1_c"
+                  ]
+                },
+                "pt2": {
+                  "type": "group",
+                  "settings": {
+                    "content_direction": "column",
+                    "gap": 4,
+                    "width": "fill",
+                    "background_color": "#fffaf4",
+                    "padding-block-start": 16,
+                    "padding-block-end": 16,
+                    "padding-inline-start": 16,
+                    "padding-inline-end": 16,
+                    "border_radius": 8
+                  },
+                  "blocks": {
+                    "pt2_t": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p><strong>Gift ready</strong></p>",
+                        "type_preset": "h5"
+                      },
+                      "blocks": {}
+                    },
+                    "pt2_c": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Small accessories that feel personal and useful.</p>",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "pt2_t",
+                    "pt2_c"
+                  ]
+                }
+              },
+              "block_order": [
+                "pt1",
+                "pt2"
+              ]
+            }
+          },
+          "block_order": [
+            "eyebrow",
+            "title",
+            "p1",
+            "p2",
+            "points"
+          ]
+        }
+      },
+      "block_order": []
     },
     "reviews_ugc": {
-      "type": "custom-liquid",
-      "name": "Reviews and UGC",
+      "type": "section",
       "settings": {
-        "custom_liquid": "<style>.social-proof{display:grid;gap:28px}.social-proof__header{display:grid;gap:8px;max-width:740px}.social-proof__eyebrow{text-transform:uppercase;font-size:.78rem;letter-spacing:.08em;color:#476255}.social-proof h2{font-family:var(--font-heading--family);font-size:clamp(2rem,4vw,3.4rem);line-height:1;margin:0}.social-proof p{margin:0;color:color-mix(in srgb,currentColor 74%,transparent)}.social-proof__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.social-proof__card{display:grid;align-content:start;gap:12px;min-height:180px;padding:22px;border:1px solid #eadfd1;background:#fffaf4}.social-proof__card span{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#476255}.social-proof__card strong{font-size:1.08rem}.social-proof__strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.social-proof__image{position:relative;min-height:210px;overflow:hidden;background:#f4eee6}.social-proof__image img{display:block;width:100%;height:100%;object-fit:cover}.social-proof__image b{position:absolute;left:16px;bottom:16px;color:#fff;background:#171412cc;padding:8px 10px;font-size:.82rem;font-weight:400}@media(max-width:749px){.social-proof__grid,.social-proof__strip{grid-template-columns:1fr}.social-proof__card{min-height:140px}}</style><div class=\"social-proof\"><div class=\"social-proof__header\"><div class=\"social-proof__eyebrow\">Reviews / UGC ready</div><h2>Reasons shoppers can understand quickly</h2><p>This section is prepared for real reviews and social images. Until real customer content is collected, it presents non-fabricated product value points instead of fake testimonials.</p></div><div class=\"social-proof__grid\"><div class=\"social-proof__card\"><span>01</span><strong>Cute design</strong><p>Expressive details that make simple outfits feel more styled.</p></div><div class=\"social-proof__card\"><span>02</span><strong>Daily-use function</strong><p>Light pieces that fit errands, travel days, and warm-weather dressing.</p></div><div class=\"social-proof__card\"><span>03</span><strong>Giftable edit</strong><p>Small accessories that are easy to choose and easy to love.</p></div><div class=\"social-proof__card\"><span>04</span><strong>Natural texture</strong><p>Woven, pearl, shell, wood, and stone details create a softer look.</p></div></div><div class=\"social-proof__strip\"><div class=\"social-proof__image\"><img src=\"https://cdn.shopify.com/s/files/1/0709/3528/1834/files/hero_image.png?v=1783072929\" alt=\"Lifestyle accessory styling\" loading=\"lazy\"><b>Market walks</b></div><div class=\"social-proof__image\"><img src=\"https://cdn.shopify.com/s/files/1/0709/3528/1834/files/dad4e289-8525-4776-81d4-62cd2a42f060.jpg?v=1780890608\" alt=\"Warm weather accessories\" loading=\"lazy\"><b>Warm-weather travel</b></div><div class=\"social-proof__image\"><img src=\"https://cdn.shopify.com/s/files/1/0709/3528/1834/files/hero_image.png?v=1783072929\" alt=\"Natural material details\" loading=\"lazy\"><b>Natural details</b></div></div></div>",
-        "background_color": "{{ settings.color_palette.color2 }}",
+        "content_direction": "column",
+        "gap": 32,
         "section_width": "page-width",
-        "padding-block-start": 72,
-        "padding-block-end": 72
-      }
+        "background_color": "{{ settings.color_palette.color2 }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "header": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 8
+          },
+          "blocks": {
+            "eyebrow": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Reviews / UGC ready</p>",
+                "type_preset": "h6"
+              },
+              "blocks": {}
+            },
+            "title": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Reasons shoppers can understand quickly</h2>",
+                "type_preset": "h2"
+              },
+              "blocks": {}
+            },
+            "copy": {
+              "type": "text",
+              "settings": {
+                "text": "<p>This section is prepared for real reviews and social images. Until real customer content is collected, it presents non-fabricated product value points instead of fake testimonials.</p>",
+                "type_preset": "paragraph"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "eyebrow",
+            "title",
+            "copy"
+          ]
+        },
+        "grid": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "gap": 16,
+            "width": "fill"
+          },
+          "blocks": {
+            "v1": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "background_color": "#fffaf4"
+              },
+              "blocks": {
+                "v1_num": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>01</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                },
+                "v1_title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Cute design</strong></p>",
+                    "type_preset": "h5"
+                  },
+                  "blocks": {}
+                },
+                "v1_copy": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Expressive details that make simple outfits feel more styled.</p>",
+                    "type_preset": "paragraph"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "v1_num",
+                "v1_title",
+                "v1_copy"
+              ]
+            },
+            "v2": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "background_color": "#fffaf4"
+              },
+              "blocks": {
+                "v2_num": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>02</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                },
+                "v2_title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Daily-use function</strong></p>",
+                    "type_preset": "h5"
+                  },
+                  "blocks": {}
+                },
+                "v2_copy": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Light pieces that fit errands, travel days, and warm-weather dressing.</p>",
+                    "type_preset": "paragraph"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "v2_num",
+                "v2_title",
+                "v2_copy"
+              ]
+            },
+            "v3": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "background_color": "#fffaf4"
+              },
+              "blocks": {
+                "v3_num": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>03</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                },
+                "v3_title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Giftable edit</strong></p>",
+                    "type_preset": "h5"
+                  },
+                  "blocks": {}
+                },
+                "v3_copy": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Small accessories that are easy to choose and easy to love.</p>",
+                    "type_preset": "paragraph"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "v3_num",
+                "v3_title",
+                "v3_copy"
+              ]
+            },
+            "v4": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 12,
+                "width": "fill",
+                "border": "solid",
+                "border_width": 1,
+                "border_opacity": 15,
+                "border_radius": 12,
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 24,
+                "padding-inline-end": 24,
+                "background_color": "#fffaf4"
+              },
+              "blocks": {
+                "v4_num": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>04</p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                },
+                "v4_title": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Natural texture</strong></p>",
+                    "type_preset": "h5"
+                  },
+                  "blocks": {}
+                },
+                "v4_copy": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Woven, pearl, shell, wood, and stone details create a softer look.</p>",
+                    "type_preset": "paragraph"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "v4_num",
+                "v4_title",
+                "v4_copy"
+              ]
+            }
+          },
+          "block_order": [
+            "v1",
+            "v2",
+            "v3",
+            "v4"
+          ]
+        },
+        "strip": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "gap": 16,
+            "width": "fill"
+          },
+          "blocks": {
+            "img1": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 8,
+                "width": "fill"
+              },
+              "blocks": {
+                "img1_img": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/hero_image.png",
+                    "image_ratio": "landscape",
+                    "width": "fill"
+                  },
+                  "blocks": {}
+                },
+                "img1_cap": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Market walks</strong></p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "img1_img",
+                "img1_cap"
+              ]
+            },
+            "img2": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 8,
+                "width": "fill"
+              },
+              "blocks": {
+                "img2_img": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/dad4e289-8525-4776-81d4-62cd2a42f060.jpg",
+                    "image_ratio": "landscape",
+                    "width": "fill"
+                  },
+                  "blocks": {}
+                },
+                "img2_cap": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Warm-weather travel</strong></p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "img2_img",
+                "img2_cap"
+              ]
+            },
+            "img3": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 8,
+                "width": "fill"
+              },
+              "blocks": {
+                "img3_img": {
+                  "type": "image",
+                  "settings": {
+                    "image": "shopify://shop_images/hero_image.png",
+                    "image_ratio": "landscape",
+                    "width": "fill"
+                  },
+                  "blocks": {}
+                },
+                "img3_cap": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p><strong>Natural details</strong></p>",
+                    "type_preset": "h6"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "img3_img",
+                "img3_cap"
+              ]
+            }
+          },
+          "block_order": [
+            "img1",
+            "img2",
+            "img3"
+          ]
+        }
+      },
+      "block_order": [
+        "header",
+        "grid",
+        "strip"
+      ]
     },
     "newsletter_signup": {
       "type": "section",
