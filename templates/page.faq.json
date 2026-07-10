@@ -1,0 +1,602 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "faq": {
+      "type": "section",
+      "settings": {
+        "content_direction": "column",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 48,
+        "section_width": "page-width",
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 56,
+        "padding-block-end": 72
+      },
+      "blocks": {
+        "intro": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 76,
+            "width_mobile": "fill"
+          },
+          "blocks": {
+            "title": {
+              "type": "text",
+              "settings": {
+                "text": "<h1>{{ closest.page.title }}</h1>",
+                "width": "100%",
+                "alignment": "left",
+                "type_preset": "h1"
+              },
+              "blocks": {}
+            },
+            "copy": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Helpful information for orders, delivery, product care, and support.</p>",
+                "width": "100%",
+                "alignment": "left",
+                "type_preset": "paragraph"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "title",
+            "copy"
+          ]
+        },
+        "shipping": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 76,
+            "width_mobile": "fill"
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Shipping &amp; Delivery</h2>",
+                "width": "100%",
+                "alignment": "left",
+                "type_preset": "h3"
+              },
+              "blocks": {}
+            },
+            "accordion": {
+              "type": "accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "type_preset": "h5"
+              },
+              "blocks": {
+                "processing": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "How long does order processing take?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>We are currently finalizing processing-time information. Please contact us before placing an order if you need an item by a specific date.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "delivery": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "When will my order arrive?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Delivery timing varies by destination and carrier. We will publish estimated delivery ranges once they are confirmed. Contact us for current guidance before ordering.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "tracking": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "How can I track my order?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Tracking availability and instructions will be shared with eligible orders once our shipping process is finalized. Please contact us with your order number for help.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "duties": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Will I need to pay duties or taxes?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Import duties, taxes, and customs fees may apply depending on your destination. Please check with your local customs authority before ordering; we will update this information when our shipping policy is finalized.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                }
+              },
+              "block_order": [
+                "processing",
+                "delivery",
+                "tracking",
+                "duties"
+              ]
+            }
+          },
+          "block_order": [
+            "heading",
+            "accordion"
+          ]
+        },
+        "returns": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 76,
+            "width_mobile": "fill"
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Returns &amp; Refunds</h2>",
+                "width": "100%",
+                "alignment": "left",
+                "type_preset": "h3"
+              },
+              "blocks": {}
+            },
+            "accordion": {
+              "type": "accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "type_preset": "h5"
+              },
+              "blocks": {
+                "window": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "What is your return window?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Our return policy is being finalized. Please contact us before ordering if a return option is important for your purchase.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "start": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "How do I start a return?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Return instructions will be provided after our policy is confirmed. Until then, please contact us with your order details before sending anything back.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "shipping_cost": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Who pays return shipping?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Responsibility for return shipping will be stated in the final return policy. Please contact us before purchasing if this may affect your decision.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "refund_timing": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "When will I receive my refund?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Refund timing will be confirmed in our published return policy. We will share updates here as soon as the process is finalized.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                }
+              },
+              "block_order": [
+                "window",
+                "start",
+                "shipping_cost",
+                "refund_timing"
+              ]
+            }
+          },
+          "block_order": [
+            "heading",
+            "accordion"
+          ]
+        },
+        "product_care": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 76,
+            "width_mobile": "fill"
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Product &amp; Care</h2>",
+                "width": "100%",
+                "alignment": "left",
+                "type_preset": "h3"
+              },
+              "blocks": {}
+            },
+            "accordion": {
+              "type": "accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "type_preset": "h5"
+              },
+              "blocks": {
+                "straw_bags": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Can I get a straw bag wet?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Natural woven materials are best kept dry. If a bag is exposed to moisture, gently blot it and allow it to air dry away from direct heat. Specific care guidance is being finalized for each item.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "earrings": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "What are your earrings made from, and are they suitable for sensitive ears?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Materials and hardware can vary by design. Please review the product page and contact us before ordering with allergy or sensitivity questions; detailed material information is being finalized.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "color": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Will the color look exactly like it does online?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>We aim to show products accurately, but color and natural texture can vary slightly between screens and individual materials. Please contact us if you need more detail before ordering.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                }
+              },
+              "block_order": [
+                "straw_bags",
+                "earrings",
+                "color"
+              ]
+            }
+          },
+          "block_order": [
+            "heading",
+            "accordion"
+          ]
+        },
+        "orders": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 76,
+            "width_mobile": "fill"
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Orders &amp; Payment</h2>",
+                "width": "100%",
+                "alignment": "left",
+                "type_preset": "h3"
+              },
+              "blocks": {}
+            },
+            "accordion": {
+              "type": "accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "type_preset": "h5"
+              },
+              "blocks": {
+                "payment": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Which payment methods do you accept?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Available payment methods are shown at checkout and may vary by location. Please review them before completing your order.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "changes": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Can I change my address or cancel an order?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>If you need to change an address or cancel an order, contact us as soon as possible. We cannot guarantee changes or cancellations once an order has begun processing.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "confirmation": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "I did not receive an order confirmation email. What should I do?"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Please check your spam or junk folder and confirm the email address used at checkout. If you still cannot find the message, contact us and include your order details.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                }
+              },
+              "block_order": [
+                "payment",
+                "changes",
+                "confirmation"
+              ]
+            }
+          },
+          "block_order": [
+            "heading",
+            "accordion"
+          ]
+        },
+        "contact": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "custom",
+            "custom_width": 76,
+            "width_mobile": "fill",
+            "background_color": "{{ settings.color_palette.color2 }}",
+            "border_radius": 8,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 24,
+            "padding-inline-end": 24
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Didn't find an answer?</h2>",
+                "width": "100%",
+                "alignment": "left",
+                "type_preset": "h3"
+              },
+              "blocks": {}
+            },
+            "copy": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Send us a message and we will help with your order or product question.</p>",
+                "width": "100%",
+                "alignment": "left",
+                "type_preset": "paragraph"
+              },
+              "blocks": {}
+            },
+            "button": {
+              "type": "button",
+              "settings": {
+                "label": "Contact us",
+                "link": "shopify://pages/contact",
+                "open_in_new_tab": false,
+                "style_class": "button",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "heading",
+            "copy",
+            "button"
+          ]
+        }
+      },
+      "block_order": [
+        "intro",
+        "shipping",
+        "returns",
+        "product_care",
+        "orders",
+        "contact"
+      ]
+    }
+  },
+  "order": [
+    "faq"
+  ]
+}
