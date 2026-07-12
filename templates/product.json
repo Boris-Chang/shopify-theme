@@ -228,13 +228,92 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "purchase_information": {
+              "type": "accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "type_preset": "h5"
+              },
+              "blocks": {
+                "shipping_delivery": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Shipping &amp; Delivery"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>For current delivery guidance, tracking information, and customs details, please see our <a href=\"/pages/faq\">FAQ</a>.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "returns_refunds": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Returns &amp; Refunds"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>For current return eligibility and refund information, please review our <a href=\"/policies/refund-policy\">Refund Policy</a>.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "materials_care": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Materials &amp; Care"
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Materials and care needs vary by design. Keep natural woven materials dry, and review the product description or contact us with any material or sensitivity questions before ordering.</p>",
+                        "width": "100%",
+                        "alignment": "left",
+                        "type_preset": "paragraph"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                }
+              },
+              "block_order": [
+                "shipping_delivery",
+                "returns_refunds",
+                "materials_care"
+              ]
             }
           },
           "block_order": [
             "header",
             "variant_picker",
             "buy_buttons",
-            "description"
+            "description",
+            "purchase_information"
           ]
         }
       },
