@@ -1,0 +1,497 @@
+{% liquid
+  assign slide_count = section.blocks.size
+  assign autoplay_enabled = section.settings.autoplay
+  if slide_count < 2
+    assign autoplay_enabled = false
+  endif
+%}
+
+<mobile-hero-carousel
+  class="mobile-hero-carousel"
+  data-autoplay="{{ autoplay_enabled }}"
+  data-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+  aria-roledescription="carousel"
+  aria-label="{{ 'accessibility.slideshow' | t }}"
+>
+  <div class="mobile-hero-carousel__viewport">
+    {% for block in section.blocks %}
+      {% liquid
+        assign desktop_image = block.settings.image
+        assign mobile_image = block.settings.mobile_image | default: desktop_image
+        assign image_loading = 'lazy'
+        assign image_priority = 'auto'
+        if forloop.first
+          assign image_loading = 'eager'
+          assign image_priority = 'high'
+        endif
+      %}
+      <article
+        class="mobile-hero-carousel__slide{% if forloop.first %} is-active{% endif %}"
+        data-hero-slide
+        data-index="{{ forloop.index0 }}"
+        aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}"
+        style="--hero-overlay-opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};"
+        {{ block.shopify_attributes }}
+      >
+        <div class="mobile-hero-carousel__media">
+          {% if desktop_image != blank %}
+            <picture>
+              {% if mobile_image != blank %}
+                <source
+                  media="(max-width: 749px)"
+                  srcset="
+                    {{ mobile_image | image_url: width: 480 }} 480w,
+                    {{ mobile_image | image_url: width: 750 }} 750w,
+                    {{ mobile_image | image_url: width: 960 }} 960w
+                  "
+                  sizes="100vw"
+                >
+              {% endif %}
+              {{
+                desktop_image
+                | image_url: width: 2400
+                | image_tag:
+                  widths: '750, 1100, 1500, 1800, 2100, 2400',
+                  sizes: '100vw',
+                  loading: image_loading,
+                  fetchpriority: image_priority,
+                  class: 'mobile-hero-carousel__image'
+              }}
+            </picture>
+          {% else %}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'mobile-hero-carousel__placeholder' }}
+          {% endif %}
+        </div>
+        <div class="mobile-hero-carousel__overlay"></div>
+        <div class="mobile-hero-carousel__content mobile-hero-carousel__content--{{ block.settings.content_position }}">
+          {% if block.settings.eyebrow != blank %}
+            <p class="mobile-hero-carousel__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+          {% endif %}
+          {% if block.settings.heading != blank %}
+            <div class="mobile-hero-carousel__heading">{{ block.settings.heading }}</div>
+          {% endif %}
+          {% if block.settings.text != blank %}
+            <div class="mobile-hero-carousel__text rte">{{ block.settings.text }}</div>
+          {% endif %}
+          {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+            <a class="button mobile-hero-carousel__button" href="{{ block.settings.button_link }}">
+              {{ block.settings.button_label | escape }}
+            </a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+
+  {% if slide_count > 1 %}
+    <div class="mobile-hero-carousel__controls">
+      <button
+        class="mobile-hero-carousel__arrow"
+        type="button"
+        data-hero-previous
+        aria-label="{{ 'accessibility.slideshow_previous' | t }}"
+      >
+        {{ 'icon-chevron-left.svg' | inline_asset_content }}
+      </button>
+      <div class="mobile-hero-carousel__dots" role="tablist">
+        {% for block in section.blocks %}
+          <button
+            class="mobile-hero-carousel__dot{% if forloop.first %} is-active{% endif %}"
+            type="button"
+            role="tab"
+            data-hero-dot
+            data-index="{{ forloop.index0 }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-label="{{ 'accessibility.slide_status' | t: index: forloop.index, length: slide_count }}"
+          ></button>
+        {% endfor %}
+      </div>
+      <button
+        class="mobile-hero-carousel__arrow"
+        type="button"
+        data-hero-next
+        aria-label="{{ 'accessibility.slideshow_next' | t }}"
+      >
+        {{ 'icon-chevron-right.svg' | inline_asset_content }}
+      </button>
+    </div>
+  {% endif %}
+</mobile-hero-carousel>
+
+{% stylesheet %}
+  .mobile-hero-carousel {
+    display: block;
+    position: relative;
+    background: var(--color-background);
+    color: var(--color-background);
+  }
+
+  .mobile-hero-carousel__viewport {
+    display: grid;
+    height: clamp(32rem, 72svh, 52rem);
+    overflow: hidden;
+  }
+
+  .mobile-hero-carousel__slide {
+    grid-area: 1 / 1;
+    position: relative;
+    display: grid;
+    height: 100%;
+    min-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 420ms ease, visibility 420ms ease;
+  }
+
+  .mobile-hero-carousel__slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .mobile-hero-carousel__media,
+  .mobile-hero-carousel__overlay,
+  .mobile-hero-carousel__content {
+    grid-area: 1 / 1;
+  }
+
+  .mobile-hero-carousel__media,
+  .mobile-hero-carousel__media picture {
+    display: block;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .mobile-hero-carousel__image,
+  .mobile-hero-carousel__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .mobile-hero-carousel__overlay {
+    z-index: 1;
+    background: rgb(0 0 0 / var(--hero-overlay-opacity));
+    pointer-events: none;
+  }
+
+  .mobile-hero-carousel__content {
+    z-index: 2;
+    align-self: center;
+    width: min(42rem, calc(100% - 2 * var(--page-margin)));
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-shadow: 0 1px 24px rgb(0 0 0 / 24%);
+  }
+
+  .mobile-hero-carousel__content--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .mobile-hero-carousel__content--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .mobile-hero-carousel__eyebrow {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .mobile-hero-carousel__heading :is(h1, h2) {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+
+  .mobile-hero-carousel__text {
+    max-width: 36rem;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+  }
+
+  .mobile-hero-carousel__text > * {
+    margin-block: 0;
+  }
+
+  .mobile-hero-carousel__button {
+    margin-top: 0.5rem;
+  }
+
+  .mobile-hero-carousel__controls {
+    position: absolute;
+    z-index: 3;
+    inset-inline: 0;
+    bottom: 1.25rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    pointer-events: none;
+  }
+
+  .mobile-hero-carousel__arrow,
+  .mobile-hero-carousel__dot {
+    pointer-events: auto;
+  }
+
+  .mobile-hero-carousel__arrow {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 50%);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 20%);
+    color: #fff;
+  }
+
+  .mobile-hero-carousel__arrow .icon {
+    width: 1rem;
+  }
+
+  .mobile-hero-carousel__dots {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.625rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 18%);
+    backdrop-filter: blur(10px);
+  }
+
+  .mobile-hero-carousel__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 48%);
+  }
+
+  .mobile-hero-carousel__dot.is-active {
+    width: 1.5rem;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  @media screen and (max-width: 749px) {
+    .mobile-hero-carousel__viewport {
+      height: clamp(30rem, 68svh, 42rem);
+    }
+
+    .mobile-hero-carousel__content {
+      align-self: end;
+      width: calc(100% - 2rem);
+      margin-bottom: 5.5rem;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .mobile-hero-carousel__heading :is(h1, h2) {
+      font-size: clamp(2.25rem, 11vw, 3.5rem);
+    }
+
+    .mobile-hero-carousel__arrow {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-hero-carousel__slide {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  class MobileHeroCarousel extends HTMLElement {
+    connectedCallback() {
+      this.slides = Array.from(this.querySelectorAll('[data-hero-slide]'));
+      this.dots = Array.from(this.querySelectorAll('[data-hero-dot]'));
+      this.index = 0;
+      this.querySelector('[data-hero-previous]')?.addEventListener('click', () => this.show(this.index - 1));
+      this.querySelector('[data-hero-next]')?.addEventListener('click', () => this.show(this.index + 1));
+      this.dots.forEach((dot) => dot.addEventListener('click', () => this.show(Number(dot.dataset.index))));
+      this.addEventListener('mouseenter', () => this.stop());
+      this.addEventListener('mouseleave', () => this.start());
+      this.addEventListener('focusin', () => this.stop());
+      this.addEventListener('focusout', () => this.start());
+      this.observer = new IntersectionObserver(
+        ([entry]) => {
+          this.visible = entry.isIntersecting;
+          if (this.visible) this.start();
+          else this.stop();
+        },
+        { threshold: 0.25 }
+      );
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.stop();
+      this.observer?.disconnect();
+    }
+
+    show(nextIndex) {
+      if (!this.slides.length) return;
+      this.index = (nextIndex + this.slides.length) % this.slides.length;
+      this.slides.forEach((slide, index) => {
+        const active = index === this.index;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+      });
+      this.dots.forEach((dot, index) => {
+        const active = index === this.index;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+      this.start();
+    }
+
+    start() {
+      this.stop();
+      if (
+        this.dataset.autoplay !== 'true' ||
+        !this.visible ||
+        this.slides.length < 2 ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        return;
+      }
+      this.timer = window.setInterval(() => this.show(this.index + 1), Number(this.dataset.speed) || 6000);
+    }
+
+    stop() {
+      if (this.timer) window.clearInterval(this.timer);
+      this.timer = undefined;
+    }
+  }
+
+  if (!customElements.get('mobile-hero-carousel')) {
+    customElements.define('mobile-hero-carousel', MobileHeroCarousel);
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Mobile-first hero",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:settings.autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed",
+      "min": 4,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:settings.image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "richtext",
+          "id": "heading",
+          "label": "t:settings.heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:settings.text"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:settings.link"
+        },
+        {
+          "type": "select",
+          "id": "content_position",
+          "label": "t:settings.alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "t:options.left"
+            },
+            {
+              "value": "center",
+              "label": "t:options.center"
+            },
+            {
+              "value": "right",
+              "label": "t:options.right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "t:settings.overlay_opacity",
+          "min": 0,
+          "max": 70,
+          "step": 5,
+          "unit": "%",
+          "default": 25
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mobile-first hero",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

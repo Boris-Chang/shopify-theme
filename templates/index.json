@@ -99,8 +99,114 @@
         "gap_between_elements": 48
       }
     },
+    "mobile_hero": {
+      "type": "mobile-hero-carousel",
+      "blocks": {
+        "new_season": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hero_image.png",
+            "mobile_image": "shopify://shop_images/dad4e289-8525-4776-81d4-62cd2a42f060.jpg",
+            "eyebrow": "New season",
+            "heading": "<h1>Everyday little joys, made to move</h1>",
+            "text": "<p>Playful accessories and thoughtful details for every day.</p>",
+            "button_label": "Shop new arrivals",
+            "button_link": "shopify://collections/new-arrivals",
+            "content_position": "left",
+            "overlay_opacity": 30
+          }
+        },
+        "best_sellers": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/dad4e289-8525-4776-81d4-62cd2a42f060.jpg",
+            "mobile_image": "shopify://shop_images/hero_image.png",
+            "eyebrow": "Customer favorites",
+            "heading": "<h2>Small details, brighter days</h2>",
+            "text": "<p>Discover the pieces our community reaches for most.</p>",
+            "button_label": "Shop best sellers",
+            "button_link": "shopify://collections/best-sellers",
+            "content_position": "left",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "new_season",
+        "best_sellers"
+      ],
+      "name": "Mobile-first hero",
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 6
+      }
+    },
+    "mobile_categories": {
+      "type": "mobile-category-rail",
+      "blocks": {
+        "all": {
+          "type": "category",
+          "settings": {
+            "collection": "all-products",
+            "title": "Shop all"
+          }
+        },
+        "bags": {
+          "type": "category",
+          "settings": {
+            "collection": "bags",
+            "title": "Bags"
+          }
+        },
+        "earrings": {
+          "type": "category",
+          "settings": {
+            "collection": "earrings",
+            "title": "Earrings"
+          }
+        },
+        "gifts": {
+          "type": "category",
+          "settings": {
+            "collection": "gift-ideas",
+            "title": "Gifts"
+          }
+        },
+        "new": {
+          "type": "category",
+          "settings": {
+            "collection": "new-arrivals",
+            "title": "New arrivals"
+          }
+        },
+        "popular": {
+          "type": "category",
+          "settings": {
+            "collection": "best-sellers",
+            "title": "Best sellers"
+          }
+        }
+      },
+      "block_order": [
+        "all",
+        "bags",
+        "earrings",
+        "gifts",
+        "new",
+        "popular"
+      ],
+      "name": "Shop by category",
+      "settings": {
+        "eyebrow": "Start here",
+        "heading": "Shop by category",
+        "view_all_link": "shopify://collections/all-products",
+        "padding-block-start": 36,
+        "padding-block-end": 40
+      }
+    },
     "intro": {
       "type": "hero",
+      "disabled": true,
       "blocks": {
         "eyebrow": {
           "type": "text",
@@ -229,6 +335,7 @@
     },
     "category_tiles": {
       "type": "section",
+      "disabled": true,
       "settings": {
         "content_direction": "column",
         "gap": 32,
@@ -700,7 +807,7 @@
         "collection": "new-arrivals",
         "max_products": 8,
         "layout_type": "grid",
-        "carousel_on_mobile": false,
+        "carousel_on_mobile": true,
         "columns": 4,
         "mobile_columns": "2",
         "columns_gap": 16,
@@ -881,7 +988,7 @@
         "collection": "best-sellers",
         "max_products": 8,
         "layout_type": "grid",
-        "carousel_on_mobile": false,
+        "carousel_on_mobile": true,
         "columns": 4,
         "mobile_columns": "2",
         "columns_gap": 16,
@@ -1318,6 +1425,7 @@
     },
     "reviews_ugc": {
       "type": "section",
+      "disabled": true,
       "settings": {
         "content_direction": "column",
         "gap": 32,
@@ -1806,7 +1914,9 @@
   },
   "order": [
     "promo_marquee",
+    "mobile_hero",
     "intro",
+    "mobile_categories",
     "category_tiles",
     "new_arrivals",
     "best_sellers",

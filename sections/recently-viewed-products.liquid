@@ -1,0 +1,152 @@
+<script
+  src="{{ 'recently-viewed-section.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<recently-viewed-products
+  class="recently-viewed-products"
+  data-section-id="{{ section.id }}"
+  data-url="{{ routes.predictive_search_url }}"
+  data-current-product-id="{{ product.id }}"
+  data-limit="{{ section.settings.max_products }}"
+  aria-hidden="true"
+>
+  {% if predictive_search.performed %}
+    {% assign recent_products = predictive_search.resources.products %}
+    {% if recent_products.size > 0 %}
+      <section
+        class="section section--page-width spacing-style"
+        style="{% render 'spacing-style', settings: section.settings %}"
+        aria-labelledby="recently-viewed-heading-{{ section.id }}"
+        data-recently-viewed-content
+      >
+        <h2 id="recently-viewed-heading-{{ section.id }}">
+          {% if section.settings.heading != blank %}
+            {{ section.settings.heading | escape }}
+          {% else %}
+            {{ 'content.recently_viewed_products' | t }}
+          {% endif %}
+        </h2>
+        <div class="recently-viewed-products__grid">
+          {% for recent_product in recent_products limit: section.settings.max_products %}
+            {% if recent_product.id != product.id %}
+              <div class="recently-viewed-products__item">
+                {% content_for 'block',
+                  type: '_product-card',
+                  id: 'static-product-card',
+                  closest.product: recent_product,
+                  product_view_context: 'recently-viewed'
+                %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% endif %}
+</recently-viewed-products>
+
+{% stylesheet %}
+  .recently-viewed-products {
+    display: block;
+    min-height: 1px;
+    background: rgb(var(--color-foreground-rgb) / 3%);
+  }
+
+  .recently-viewed-products[aria-hidden='true'] {
+    background: transparent;
+  }
+
+  .recently-viewed-products h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .recently-viewed-products__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .recently-viewed-products__grid {
+      display: flex;
+      width: calc(100% + var(--page-margin));
+      margin-inline-end: calc(-1 * var(--page-margin));
+      padding-inline-end: var(--page-margin);
+      gap: 0.875rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .recently-viewed-products__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .recently-viewed-products__item {
+      flex: 0 0 60cqw;
+      scroll-snap-align: start;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Recently viewed products",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Recently viewed"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "t:settings.product_count",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recently viewed products"
+    }
+  ]
+}
+{% endschema %}

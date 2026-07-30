@@ -1,0 +1,45 @@
+{% doc %}
+  Renders the product wishlist action.
+
+  @example
+  {% content_for 'block', type: 'wishlist', id: 'wishlist' %}
+{% enddoc %}
+
+<div class="wishlist-block wishlist-block--{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+  {% render 'wishlist-button', product: closest.product, display: 'inline' %}
+</div>
+
+{% stylesheet %}
+  .wishlist-block {
+    display: flex;
+    width: 100%;
+  }
+
+  .wishlist-block--center {
+    justify-content: center;
+  }
+
+  .wishlist-block--right {
+    justify-content: flex-end;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "settings": [
+    {
+      "type": "text_alignment",
+      "id": "alignment",
+      "label": "t:settings.alignment",
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishlist",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

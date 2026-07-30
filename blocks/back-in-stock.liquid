@@ -1,0 +1,127 @@
+{% doc %}
+  Renders a restock request form for unavailable product variants.
+
+  @example
+  {% content_for 'block', type: 'back-in-stock', id: 'back-in-stock' %}
+{% enddoc %}
+
+{% liquid
+  assign product = closest.product
+  assign selected_variant = product.selected_or_first_available_variant
+  assign restock_form_id = 'RestockForm-' | append: block.id
+%}
+
+<back-in-stock
+  class="back-in-stock"
+  data-product-id="{{ product.id }}"
+  data-product-title="{{ product.title | escape }}"
+  {% if selected_variant.available %}hidden{% endif %}
+  {{ block.shopify_attributes }}
+>
+  <details>
+    <summary>Notify me when available</summary>
+    <div class="back-in-stock__content">
+      <p>Leave your email and we will contact you when this option is available again.</p>
+      {% form 'contact', id: restock_form_id, class: 'back-in-stock__form' %}
+        {% if form.posted_successfully? %}
+          <p class="back-in-stock__success" tabindex="-1">Your restock request has been received.</p>
+        {% else %}
+          {{ form.errors | default_errors }}
+          <input type="hidden" name="contact[tags]" value="restock-request">
+          <input
+            type="hidden"
+            name="contact[body]"
+            value="Restock request for {{ product.title | escape }} — {{ selected_variant.title | escape }} — {{ canonical_url }}"
+            data-restock-message
+          >
+          <input type="hidden" name="contact[Product]" value="{{ product.title | escape }}">
+          <input type="hidden" name="contact[Variant]" value="{{ selected_variant.title | escape }}" data-restock-variant>
+          <label for="RestockEmail-{{ block.id }}">{{ 'blocks.contact_form.email' | t }}</label>
+          <div class="back-in-stock__row">
+            <input
+              id="RestockEmail-{{ block.id }}"
+              type="email"
+              name="contact[email]"
+              value="{{ customer.email }}"
+              autocomplete="email"
+              required
+              placeholder="{{ 'blocks.contact_form.email' | t }}"
+            >
+            <button class="button" type="submit">Notify me</button>
+          </div>
+        {% endif %}
+      {% endform %}
+    </div>
+  </details>
+</back-in-stock>
+
+<script src="{{ 'back-in-stock.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+{% stylesheet %}
+  .back-in-stock {
+    display: block;
+    width: 100%;
+  }
+
+  .back-in-stock[hidden] {
+    display: none;
+  }
+
+  .back-in-stock details {
+    border-block: 1px solid rgb(var(--color-foreground-rgb) / 14%);
+  }
+
+  .back-in-stock summary {
+    padding-block: 1rem;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .back-in-stock__content {
+    padding-bottom: 1rem;
+  }
+
+  .back-in-stock__content > p {
+    margin-top: 0;
+  }
+
+  .back-in-stock__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .back-in-stock input[type='email'] {
+    min-width: 0;
+    min-height: 3rem;
+    padding-inline: 0.875rem;
+    border: var(--style-border-width) solid var(--color-border);
+    border-radius: var(--style-border-radius-inputs);
+    color: var(--color-foreground);
+    background: var(--color-background);
+  }
+
+  .back-in-stock__success {
+    padding: 0.875rem;
+    background: rgb(var(--color-foreground-rgb) / 6%);
+  }
+
+  @media screen and (max-width: 479px) {
+    .back-in-stock__row {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Back in stock request",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Back in stock request",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

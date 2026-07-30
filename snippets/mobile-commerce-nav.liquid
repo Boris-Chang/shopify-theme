@@ -1,0 +1,162 @@
+{% doc %}
+  Renders a mobile-only commerce navigation bar.
+{% enddoc %}
+
+<nav class="mobile-commerce-nav" aria-label="Mobile navigation">
+  <a class="mobile-commerce-nav__item" href="{{ routes.root_url }}" {% if request.page_type == 'index' %}aria-current="page"{% endif %}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"></path>
+    </svg>
+    <span>Home</span>
+  </a>
+  <button class="mobile-commerce-nav__item" type="button" on:click="#search-modal/showDialog">
+    {{ 'icon-search.svg' | inline_asset_content }}
+    <span>{{ 'content.search' | t }}</span>
+  </button>
+  <a class="mobile-commerce-nav__item" href="{{ routes.all_products_collection_url }}" {% if request.page_type == 'collection' %}aria-current="page"{% endif %}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+    </svg>
+    <span>Categories</span>
+  </a>
+  <button class="mobile-commerce-nav__item" type="button" data-wishlist-open>
+    <span class="mobile-commerce-nav__icon-wrap">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+        <path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+      </svg>
+      <span class="mobile-commerce-nav__badge" data-wishlist-count hidden>0</span>
+    </span>
+    <span>Wishlist</span>
+  </button>
+  {% if settings.cart_type == 'drawer' and request.page_type != 'cart' %}
+    <button
+      class="mobile-commerce-nav__item"
+      type="button"
+      on:click="#cart-drawer/toggle"
+      aria-haspopup="dialog"
+      aria-controls="cart-drawer"
+    >
+      <span class="mobile-commerce-nav__icon-wrap">
+        {{ 'icon-cart.svg' | inline_asset_content }}
+        <span class="mobile-commerce-nav__badge{% if cart.item_count == 0 %} is-empty{% endif %}">{{ cart.item_count }}</span>
+      </span>
+      <span>{{ 'accessibility.cart' | t }}</span>
+    </button>
+  {% else %}
+    <a class="mobile-commerce-nav__item" href="{{ routes.cart_url }}" {% if request.page_type == 'cart' %}aria-current="page"{% endif %}>
+      <span class="mobile-commerce-nav__icon-wrap">
+        {{ 'icon-cart.svg' | inline_asset_content }}
+        <span class="mobile-commerce-nav__badge{% if cart.item_count == 0 %} is-empty{% endif %}">{{ cart.item_count }}</span>
+      </span>
+      <span>{{ 'accessibility.cart' | t }}</span>
+    </a>
+  {% endif %}
+</nav>
+
+{% stylesheet %}
+  .mobile-commerce-nav {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    body {
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+
+    .mobile-commerce-nav {
+      position: fixed;
+      z-index: calc(var(--layer-sticky) + 3);
+      inset-inline: 0;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      min-height: calc(4.5rem + env(safe-area-inset-bottom));
+      padding: 0.375rem 0.25rem max(0.375rem, env(safe-area-inset-bottom));
+      border-top: 1px solid rgb(var(--color-foreground-rgb) / 12%);
+      background: rgb(var(--color-background-rgb) / 94%);
+      box-shadow: 0 -0.5rem 2rem rgb(0 0 0 / 8%);
+      backdrop-filter: blur(16px);
+    }
+
+    .mobile-commerce-nav__item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      min-width: 0;
+      min-height: 3.5rem;
+      padding: 0.25rem;
+      border: 0;
+      color: rgb(var(--color-foreground-rgb) / 62%);
+      background: transparent;
+      text-decoration: none;
+      font: inherit;
+      font-size: 0.6875rem;
+      line-height: 1;
+    }
+
+    .mobile-commerce-nav__item[aria-current='page'] {
+      color: var(--color-foreground);
+      font-weight: 700;
+    }
+
+    .mobile-commerce-nav__item > svg,
+    .mobile-commerce-nav__icon-wrap > svg,
+    .mobile-commerce-nav__item .icon {
+      width: 1.35rem;
+      height: 1.35rem;
+      stroke: currentColor;
+      stroke-width: 1.6;
+    }
+
+    .mobile-commerce-nav__icon-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .mobile-commerce-nav__badge {
+      position: absolute;
+      top: -0.45rem;
+      right: -0.7rem;
+      min-width: 1.05rem;
+      height: 1.05rem;
+      padding-inline: 0.2rem;
+      border-radius: 999px;
+      color: var(--color-background);
+      background: var(--color-foreground);
+      font-size: 0.625rem;
+      line-height: 1.05rem;
+      text-align: center;
+    }
+
+    .mobile-commerce-nav__badge.is-empty {
+      display: none;
+    }
+
+    .sticky-add-to-cart__bar {
+      bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+
+    .facets__drawer-actions {
+      padding-bottom: max(var(--padding-lg), env(safe-area-inset-bottom));
+    }
+
+    body:has(#PBarNextFrameWrapper) {
+      padding-bottom: calc(4.5rem + 68px + env(safe-area-inset-bottom));
+    }
+
+    body:has(#PBarNextFrameWrapper) .mobile-commerce-nav {
+      bottom: 68px;
+    }
+
+    body:has(#PBarNextFrameWrapper) .sticky-add-to-cart__bar {
+      bottom: calc(4.5rem + 68px + env(safe-area-inset-bottom));
+    }
+  }
+{% endstylesheet %}

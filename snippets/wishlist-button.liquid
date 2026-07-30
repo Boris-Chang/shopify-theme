@@ -1,0 +1,92 @@
+{% doc %}
+  Renders a local wishlist toggle for a product.
+
+  @param {product} product - Product to save.
+  @param {string} [display] - Set to inline for product-page placement.
+{% enddoc %}
+
+{% if product != blank %}
+  {% liquid
+    assign wishlist_image = ''
+    if product.featured_image != blank
+      assign wishlist_image = product.featured_image | image_url: width: 240
+    endif
+  %}
+  <button
+    type="button"
+    class="wishlist-button{% if display == 'inline' %} wishlist-button--inline{% endif %}"
+    data-wishlist-button
+    data-wishlist-handle="{{ product.handle | escape }}"
+    data-wishlist-url="{{ product.url | escape }}"
+    data-wishlist-title="{{ product.title | escape }}"
+    data-wishlist-image="{{ wishlist_image | escape }}"
+    data-wishlist-price="{{ product.price | money | strip_html | escape }}"
+    aria-pressed="false"
+    aria-label="Add {{ product.title | escape }} to wishlist"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+      <path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path>
+    </svg>
+    {% if display == 'inline' %}
+      <span data-wishlist-label>Add to wishlist</span>
+    {% else %}
+      <span class="visually-hidden" data-wishlist-label>Add to wishlist</span>
+    {% endif %}
+  </button>
+{% endif %}
+
+{% stylesheet %}
+  .wishlist-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.625rem;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 16%);
+    border-radius: 999px;
+    color: var(--color-foreground);
+    background: rgb(var(--color-background-rgb) / 90%);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+  }
+
+  .wishlist-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  .wishlist-button[aria-pressed='true'] svg {
+    fill: currentColor;
+  }
+
+  .wishlist-button--inline {
+    width: 100%;
+    border-radius: var(--style-border-radius-buttons-primary);
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  product-card .product-card__content {
+    position: relative;
+  }
+
+  product-card > .wishlist-button {
+    position: absolute;
+    z-index: 4;
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    product-card > .wishlist-button {
+      top: 0.5rem;
+      right: 0.5rem;
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+    }
+  }
+{% endstylesheet %}

@@ -1,0 +1,166 @@
+{% doc %}
+  Renders the global wishlist dialog.
+{% enddoc %}
+
+<dialog id="wishlist-dialog" class="wishlist-dialog" aria-labelledby="wishlist-dialog-title">
+  <div class="wishlist-dialog__header">
+    <div>
+      <h2 id="wishlist-dialog-title">Wishlist</h2>
+      <p><span data-wishlist-count>0</span> saved items</p>
+    </div>
+    <button type="button" class="wishlist-dialog__close" data-wishlist-close aria-label="{{ 'actions.close' | t }}">
+      {{ 'icon-close.svg' | inline_asset_content }}
+    </button>
+  </div>
+  <div class="wishlist-dialog__body">
+    <p class="wishlist-dialog__empty" data-wishlist-empty>Your wishlist is empty.</p>
+    <ul class="wishlist-dialog__items" data-wishlist-items></ul>
+  </div>
+  <div class="wishlist-dialog__footer">
+    <button type="button" class="button button-secondary" data-wishlist-clear>
+      {{ 'actions.clear_all' | t }}
+    </button>
+    <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'actions.continue_shopping' | t }}</a>
+  </div>
+</dialog>
+
+<script>
+  window.themeWishlistStrings = {
+    add: 'Add to wishlist',
+    remove: 'Remove from wishlist'
+  };
+</script>
+<script src="{{ 'wishlist.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+{% stylesheet %}
+  .wishlist-dialog {
+    width: min(30rem, 100%);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    color: var(--color-foreground);
+    background: var(--color-background);
+  }
+
+  .wishlist-dialog::backdrop {
+    background: rgb(0 0 0 / 38%);
+  }
+
+  .wishlist-dialog[open] {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .wishlist-dialog__header,
+  .wishlist-dialog__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-bottom: 1px solid rgb(var(--color-foreground-rgb) / 12%);
+  }
+
+  .wishlist-dialog__footer {
+    border-top: 1px solid rgb(var(--color-foreground-rgb) / 12%);
+    border-bottom: 0;
+  }
+
+  .wishlist-dialog__header h2,
+  .wishlist-dialog__header p {
+    margin: 0;
+  }
+
+  .wishlist-dialog__header p {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    opacity: 0.68;
+  }
+
+  .wishlist-dialog__close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(var(--color-foreground-rgb) / 6%);
+  }
+
+  .wishlist-dialog__close .icon {
+    width: 1rem;
+  }
+
+  .wishlist-dialog__body {
+    overflow-y: auto;
+    padding: 1.25rem;
+    overscroll-behavior: contain;
+  }
+
+  .wishlist-dialog__empty {
+    margin: 2rem 0;
+    text-align: center;
+  }
+
+  .wishlist-dialog__items {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wishlist-dialog__item {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .wishlist-dialog__image {
+    width: 5rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: rgb(var(--color-foreground-rgb) / 5%);
+  }
+
+  .wishlist-dialog__title {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .wishlist-dialog__price {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    opacity: 0.74;
+  }
+
+  .wishlist-dialog__remove {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .wishlist-dialog__remove .icon {
+    width: 1rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .wishlist-dialog {
+      width: 100%;
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
+
+    .wishlist-dialog__footer {
+      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
+  }
+{% endstylesheet %}
