@@ -205,6 +205,8 @@
     "errors": "Ошибки",
     "price_from": "От {{ price }}",
     "featured_products": "Рекомендуемые продукты",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "filters": "Фильтры",
     "no_products_found": "Продукты не найдены.",
     "price_filter_html": "Максимальная цена: {{ price }}",

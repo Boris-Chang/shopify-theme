@@ -199,6 +199,8 @@
     "search": "Cari",
     "search_results_no_results_check_spelling": "Tidak ada hasil yang ditemukan untuk \"{{ terms }}\". Periksa ejaan atau gunakan kata atau frasa yang berbeda.",
     "featured_products": "Produk unggulan",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "no_products_found": "Tidak ada produk yang ditemukan.",
     "use_fewer_filters_html": "Coba kurangi filter, atau <a class=\"{{ class }}\" href=\"{{ link }}\">hapus semua filter</a>.",
     "filters": "Filter",

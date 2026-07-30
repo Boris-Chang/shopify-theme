@@ -199,6 +199,8 @@
     "search": "Søk",
     "search_results_no_results_check_spelling": "Fant ingen resultater for «{{ terms }}». Kontroller stavemåten, eller bruk et annet ord eller frase.",
     "featured_products": "Utvalgte produkter",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "filters": "Filtre",
     "no_products_found": "Fant ingen produkter.",
     "price_filter_html": "Den høyeste prisen er {{ price }}",

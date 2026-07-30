@@ -205,6 +205,8 @@
     "errors": "Klaidos",
     "price_from": "Nuo {{ price }}",
     "featured_products": "Siūlomi gaminiai",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "filters": "Filtrai",
     "no_products_found": "Nerasta jokių gaminių.",
     "price_filter_html": "Didžiausia kaina yra {{ price }}",

@@ -197,6 +197,8 @@
     "errors": "ข้อผิดพลาด",
     "price_from": "จาก {{ price }}",
     "featured_products": "สินค้าที่แนะนำ",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "no_products_found": "ไม่พบสินค้า",
     "use_fewer_filters_html": "ลองใช้ตัวกรองน้อยลง หรือ<a class=\"{{ class }}\" href=\"{{ link }}\">ล้างตัวกรองทั้งหมด</a>",
     "search": "การค้นหา",

@@ -904,6 +904,7 @@
     "font": "Font",
     "font_family": "Font family",
     "font_price": "Price font",
+    "free_shipping_threshold": "Free shipping threshold",
     "font_weight": "Font weight",
     "full_width_first_image": "Full width first image",
     "full_width_on_mobile": "Full width on mobile",

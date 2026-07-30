@@ -201,6 +201,8 @@
     "price_from": "Fra {{ price }}",
     "price_filter_html": "Den højeste pris er {{ price }}",
     "featured_products": "Udvalgte produkter",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "no_products_found": "Der blev ikke fundet nogen produkter.",
     "use_fewer_filters_html": "Prøv at bruge færre filtre, eller <a class=\"{{ class }}\" href=\"{{ link }}\">ryd alle filtre</a>.",
     "blog_details_separator": "|",

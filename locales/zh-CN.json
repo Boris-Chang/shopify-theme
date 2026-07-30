@@ -198,6 +198,8 @@
     "search": "搜索",
     "search_results_no_results_check_spelling": "未找到“{{ terms }}”的相关结果。请检查拼写或使用其他词或短语。",
     "featured_products": "特色产品",
+    "free_shipping_reached": "您已解锁免邮！",
+    "free_shipping_remaining": "再购买 {{ amount }} 即可免邮。",
     "no_products_found": "找不到产品。",
     "price_from": "{{ price }} 起",
     "use_fewer_filters_html": "尝试减少使用的筛选条件数量，或<a class=\"{{ class }}\" href=\"{{ link }}\">清除所有筛选条件</a>。",

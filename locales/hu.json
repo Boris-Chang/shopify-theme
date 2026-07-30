@@ -197,6 +197,8 @@
     "errors": "Hibák",
     "price_from": "Indulóár: {{ price }}",
     "featured_products": "Kiemelt termékek",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "no_products_found": "Nincs találat.",
     "use_fewer_filters_html": "Próbálj meg kevesebb szűrőt használni, vagy <a class=\"{{ class }}\" href=\"{{ link }}\">töröld az összes szűrőt</a>.",
     "search": "Keresés",

@@ -203,6 +203,8 @@
     "search": "Caută",
     "search_results_no_results_check_spelling": "Nu s-au găsit rezultate pentru „{{ terms }}”. Verifică ortografia sau folosește un alt cuvânt sau o altă expresie.",
     "featured_products": "Produse recomandate",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "no_products_found": "Nu s-au găsit produse.",
     "use_fewer_filters_html": "Încearcă să folosești mai puține filtre sau <a class=\"{{ class }}\" href=\"{{ link }}\">șterge toate filtrele</a>.",
     "blog_details_separator": "|",

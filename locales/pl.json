@@ -206,6 +206,8 @@
     "search": "Wyszukiwanie",
     "search_results_no_results_check_spelling": "Nie znaleziono wyników dla „{{ terms }}”. Sprawdź pisownię lub użyj innego słowa lub zwrotu.",
     "featured_products": "Polecane produkty",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "price_from": "Od {{ price }}",
     "filters": "Filtry",
     "no_products_found": "Nie znaleziono produktów.",

@@ -198,6 +198,8 @@
     "search": "Haku",
     "search_results_no_results_check_spelling": "Ei tuloksia haulla {{ terms }}. Tarkista oikeinkirjoitus tai kokeile toista sanaa tai ilmaisua.",
     "featured_products": "Esiteltävät tuotteet",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "price_from": "Alkaen {{ price }}",
     "filters": "Suodattimet",
     "no_products_found": "Tuotteita ei löytynyt.",

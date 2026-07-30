@@ -203,6 +203,8 @@
     "price_filter_html": "최고가는 {{ price }}입니다",
     "use_fewer_filters_html": "필터 수를 줄여보거나 <a class=\"{{ class }}\" href=\"{{ link }}\">모든 필터를 지워보세요</a>.",
     "featured_products": "추천 제품",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "blog_details_separator": "|",
     "read_more": "자세히 보기",
     "wrong_password": "잘못된 비밀번호",

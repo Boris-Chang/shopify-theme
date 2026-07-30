@@ -202,6 +202,8 @@
     "search": "Pretraživanje",
     "search_results_no_results_check_spelling": "Nema rezultata za „{{ terms }}”. Provjerite pravopis ili upotrijebite drugu riječ ili izraz.",
     "featured_products": "Istaknuti proizvodi",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "no_products_found": "Nije pronađen nijedan proizvod.",
     "price_from": "Od {{ price }}",
     "use_fewer_filters_html": "Pokušaje upotrijebiti manje filtara ili <a class=\"{{ class }}\" href=\"{{ link }}\">očistite sve filtere</a>.",

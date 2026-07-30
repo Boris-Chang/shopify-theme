@@ -199,6 +199,8 @@
     "search": "Zoekopdracht",
     "search_results_no_results_check_spelling": "Geen resultaten gevonden voor '{{ terms }}'. Controleer de spelling of gebruik een ander woord of een andere zin.",
     "featured_products": "Uitgelichte producten",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "filters": "Filters",
     "no_products_found": "Geen producten gevonden.",
     "price_filter_html": "De hoogste prijs is {{ price }}",

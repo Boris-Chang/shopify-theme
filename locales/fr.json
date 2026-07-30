@@ -204,6 +204,8 @@
     "no_products_found": "Aucun produit trouvé.",
     "use_fewer_filters_html": "Essayez d’utiliser moins de filtres, ou <a class=\"{{ class }}\" href=\"{{ link }}\">effacez tous les filtres</a>.",
     "featured_products": "Produits en vedette",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "filters": "Filtres",
     "price_filter_html": "Le prix le plus élevé est de {{ price }}",
     "blog_details_separator": "|",

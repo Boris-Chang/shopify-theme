@@ -1,0 +1,88 @@
+{% doc %}
+  Renders the cart's free-shipping progress toward the configured threshold.
+
+  @example
+  {% render 'cart-free-shipping-bar' %}
+{% enddoc %}
+
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | times: 100
+
+  if threshold > 0
+    assign remaining = threshold | minus: cart.total_price
+    assign progress = cart.total_price | times: 100 | divided_by: threshold
+
+    if progress > 100
+      assign progress = 100
+    endif
+
+    if remaining > 0
+      assign remaining_money = remaining | money
+      assign progress_message = 'content.free_shipping_remaining' | t: amount: remaining_money
+    else
+      assign progress_message = 'content.free_shipping_reached' | t
+    endif
+  endif
+-%}
+
+{%- if threshold > 0 -%}
+  <div class="free-shipping-bar">
+    <p
+      class="free-shipping-bar__text cart-primary-typography"
+      role="status"
+    >
+      {{- progress_message -}}
+    </p>
+    <div
+      class="free-shipping-bar__track"
+      role="progressbar"
+      aria-valuenow="{{ progress }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuetext="{{ progress_message | escape }}"
+    >
+      <span
+        class="free-shipping-bar__fill"
+        style="--free-shipping-progress: {{ progress }}%;"
+      ></span>
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .free-shipping-bar {
+    display: grid;
+    gap: var(--gap-xs);
+    width: 100%;
+  }
+
+  .free-shipping-bar__text {
+    margin: 0;
+    color: var(--color-foreground);
+    font-size: var(--cart-font-size--sm);
+    line-height: 1.4;
+  }
+
+  .free-shipping-bar__track {
+    width: 100%;
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: var(--style-border-radius-50);
+    background: rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+  }
+
+  .free-shipping-bar__fill {
+    display: block;
+    width: var(--free-shipping-progress);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-foreground);
+    transition: width 300ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .free-shipping-bar__fill {
+      transition: none;
+    }
+  }
+{% endstylesheet %}

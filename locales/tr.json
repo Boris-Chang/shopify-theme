@@ -197,6 +197,8 @@
     "errors": "Hatalar",
     "price_from": "{{ price }} tutarından başlayan fiyatlarla",
     "featured_products": "Öne çıkan ürünler",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "search": "Ara",
     "search_results_no_results_check_spelling": "\"{{ terms }}\" için sonuç bulunamadı. Yazım hatası olmadığını doğrulayın veya farklı bir kelime ya da ifade kullanın.",
     "filters": "Filtreler",

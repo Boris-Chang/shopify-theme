@@ -199,6 +199,8 @@
     "search": "Suche",
     "search_results_no_results_check_spelling": "Keine Ergebnisse für „{{ terms }}“ gefunden. Überprüfe die Schreibweise oder versuche es mit einer anderen Suchanfrage.",
     "featured_products": "Vorgestellte Produkte",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "filters": "Filter",
     "no_products_found": "Keine Produkte gefunden.",
     "price_filter_html": "Der höchste Preis ist {{ price }}",

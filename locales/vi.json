@@ -196,6 +196,8 @@
     },
     "errors": "Lỗi",
     "featured_products": "Sản phẩm nổi bật",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "price_from": "Từ {{ price }}",
     "search": "Tìm kiếm",
     "search_results_no_results_check_spelling": "Không tìm thấy kết quả cho \"{{ terms }}\". Hãy kiểm tra chính tả hoặc sử dụng một từ hoặc cụm từ khác.",

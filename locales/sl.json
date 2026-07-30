@@ -205,6 +205,8 @@
     "errors": "Napake",
     "price_from": "Od {{ price }}",
     "featured_products": "Izpostavljeni izdelki",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "search": "Išči",
     "search_results_no_results_check_spelling": "Za »{{ terms }}« ni bilo mogoče najti nobenega rezultata. Preverite črkovanje ali uporabite drugo besedo ali frazo.",
     "filters": "Filtri",

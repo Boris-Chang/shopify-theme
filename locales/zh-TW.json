@@ -198,6 +198,8 @@
     "search": "搜尋",
     "search_results_no_results_check_spelling": "找不到「{{ terms }}」的相關結果。請檢查拼字或使用其他字詞。",
     "featured_products": "精選商品",
+    "free_shipping_reached": "您已解鎖免運！",
+    "free_shipping_remaining": "再購買 {{ amount }} 即可免運。",
     "price_from": "從 {{ price }} 起",
     "filters": "篩選條件",
     "no_products_found": "找不到任何商品。",

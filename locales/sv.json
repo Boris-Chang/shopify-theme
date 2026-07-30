@@ -199,6 +199,8 @@
     "search": "Sökning",
     "search_results_no_results_check_spelling": "Inga resultat hittades för \"{{ terms }}\". Kontrollera stavningen eller använd ett annat ord eller fras.",
     "featured_products": "Utvalda produkter",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "filters": "Filter",
     "no_products_found": "Inga produkter hittades",
     "price_filter_html": "Det högsta priset är {{ price }}",

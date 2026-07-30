@@ -367,6 +367,7 @@
     "extra_small": "超小",
     "flag": "国旗",
     "font_price": "价格字体",
+    "free_shipping_threshold": "免邮门槛",
     "font_weight": "字重",
     "font": "字体",
     "full_width_first_image": "第一张图片使用全宽",

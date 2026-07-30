@@ -198,6 +198,8 @@
     "search": "Търсене",
     "search_results_no_results_check_spelling": "Няма резултати за „{{ terms }}“. Проверете начина на изписване или използвайте различна дума или фраза.",
     "featured_products": "Препоръчани продукти",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "filters": "Филтри",
     "no_products_found": "Не са открити продукти.",
     "price_from": "От {{ price }}",

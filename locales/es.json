@@ -205,6 +205,8 @@
     "price_from": "Desde {{ price }}",
     "use_fewer_filters_html": "Prueba a utilizar menos filtros o <a class=\"{{ class }}\" href=\"{{ link }}\">elimina todos los filtros</a>.",
     "featured_products": "Productos destacados",
+    "free_shipping_reached": "You've unlocked free shipping!",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping.",
     "filters": "Filtros",
     "price_filter_html": "El precio más alto es {{ price }}",
     "blog_details_separator": "|",
